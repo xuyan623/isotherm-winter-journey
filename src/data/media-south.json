@@ -1,0 +1,947 @@
+{
+  "generatedAt": "2026-12-15T11:55:27.436Z",
+  "images": {
+    "dali-morning": {
+      "key": "dali-morning",
+      "destinationId": "dali",
+      "moment": "morning",
+      "alt": "清晨的洱海，成群白色海鸥浮在泛着细碎波纹的蓝色水面上，远处苍山与湖岸在天光里延展。",
+      "credit": {
+        "author": "ShuQizhe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erhai_20260220-1.jpg",
+        "title": "Erhai 20260220-1.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/dali/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/dali/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/dali/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/dali/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#6e9abb",
+      "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASogABgAPvVwsFKqpiSiqAgBUB6JYgCw7AyEuuei74OsT3Ema2mhkv8OAP6QQV/CrYOzQu4EMyhWH3ey8YJGey+17lD7LlzIGLqZKIBJqyhlOSytOpcv4uJMraiSWWqcqzpnJiav9aURw7iMPm5tSGTSw1PGKlnXapDK4AAA"
+    },
+    "dali-afternoon": {
+      "key": "dali-afternoon",
+      "destinationId": "dali",
+      "moment": "afternoon",
+      "alt": "晴空下的大理喜洲古镇，石牌坊与飞檐彩绘立于广场，红灯笼点缀白族青瓦民居，远山如黛。",
+      "credit": {
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xizhou_Old_Town.jpg",
+        "title": "Xizhou Old Town.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/dali/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/dali/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/dali/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/dali/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 4160,
+      "height": 2412,
+      "color": "#70767d",
+      "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASogABMAPvVorFAqpaQisBgIAVAeiUAX54EADfdhvh1S5HnU9+kvn3kUxAAA8p8igFRDAIYNb/4Gj/jZ3x46pD31cF9HxbjajfWTvRme1RXnIzz8nvr6KrcdNe2z4Hl92kjlCTQvs8LXc7RQQigqN2dv08P19jzkA6b2dxjLgQaTa2I35o/xddRYnCX/VGIzV31f22G67qmrpd5TLcE4KvLVj9hEScBBU0AAAA=="
+    },
+    "dali-night": {
+      "key": "dali-night",
+      "destinationId": "dali",
+      "moment": "night",
+      "alt": "大理古城夜晚的老街，暖黄灯光点亮两侧飞檐楼阁与店铺，游人穿梭其间，灯火里尽是冬夜烟火气。",
+      "credit": {
+        "author": "chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_dali_old_town_yunnan_2012b.jpg",
+        "title": "1 dali old town yunnan 2012b.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/dali/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/dali/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/dali/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/dali/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/dali/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1281,
+      "color": "#473627",
+      "lqip": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADwBACdASogABUAPvVmrVCqpSQisBgIAVAeiWgAqRU7hKmvypW16Gqd9UI1U9ACmYAA/vd3pomyIfGkfgU9bUs5ofJ129RRMLP6BvBIyHNpOj1fjPBtsYRBE9TrgXm8CP2+3ZZ61GZlVbVDXAmSiSA5pfuLS0smV/domiwTeVdI3IgE9Xw3xTTiOynvCLf8Rvag4pfM1kiwmW83L/UKRU8IAJG6nFpmh0wwY0j9/fnxgXM5XBdO0QerMUOPUcjllC/vyiwTLZ4f3397zpXEkELsTZW7KAAA"
+    },
+    "tengchong-morning": {
+      "key": "tengchong-morning",
+      "destinationId": "tengchong",
+      "moment": "morning",
+      "alt": "和顺古镇的洗衣池与石拱桥，石砌水池盛着一汪静水，倒映天光云影，溪岸草木青翠，远处老屋错落。",
+      "credit": {
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_river_and_a_bridge_in_Heshun,_Baoshan,_Yunnan,_China.jpg",
+        "title": "A river and a bridge in Heshun, Baoshan, Yunnan, China.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/tengchong/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/morning-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/tengchong/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/morning-1280.webp",
+          "width": 1280
+        }
+      ],
+      "width": 1440,
+      "height": 1080,
+      "color": "#656756",
+      "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBgCdASogABgAPvVmqk4qpaOiMAgBUB6JYgDE3AmtlK4AdXL5PWrC9JsUnBG0OeLdf8PFum/xI7gA/VWgO1/FkmQwAhTnnkeAyRP17pVf/LVUykEbe29Qu4mgo0wrUIGLwqOo7nzUSJfjREvjiFWufCkIlcw1DCgCDxUhguhNVXtRCfM+9TQMW+KLNC8CyllhzWmE/AeX52pJTDd9/fIH2GsxsSgTk3Sx0myTb8XOO/R4IIil9JCjCsAsPDW5em/PSCzlF7Xa5BoNY37qNPYqlxP1qZgAAAA="
+    },
+    "tengchong-afternoon": {
+      "key": "tengchong-afternoon",
+      "destinationId": "tengchong",
+      "moment": "afternoon",
+      "alt": "腾冲热海大滚锅，沸腾的碧绿泉池蒸腾起白色水汽，水雾漫过石栏与题刻墙，滚烫的汤泉气息扑面而来。",
+      "credit": {
+        "author": "STW932",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rehai_28.jpg",
+        "title": "Rehai 28.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/tengchong/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/tengchong/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/tengchong/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/tengchong/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1081,
+      "color": "#727872",
+      "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASogABIAPvVwq0+qpyOiMBgIAVAeiUAXqwYnflAKHQIZpCxQ6NZa3EfAb5JlcBAA/vQy2xmxDDDNAUrzZGvbil5C+sur0nORtqv5UTOP9h0PDEWvYZds/BYMnJGbK+z4vAsaGOJR6I6N9oXn2SWRS12XFIgqt0ko0CtWIwz/JEczNJICxMmEhZOC7LFbI9wSNEl33AAA"
+    },
+    "tengchong-night": {
+      "key": "tengchong-night",
+      "destinationId": "tengchong",
+      "moment": "night",
+      "alt": "暖金色斜阳洒遍和顺古镇，层叠的土墙青瓦屋舍被镀上金边，绿树与远山环抱，古村在暮色将至时格外安宁。",
+      "credit": {
+        "author": "oldhouse.yin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_village_of_Heshun_-_panoramio.jpg",
+        "title": "Old village of Heshun - panoramio.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/tengchong/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/tengchong/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/tengchong/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/tengchong/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/tengchong/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 2304,
+      "height": 1728,
+      "color": "#949386",
+      "lqip": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADwBQCdASogABgAPvVysFMqpqSiqAgBUB6JQAXf+eAMqu58efFcH1shJO8AkGqqspTAjRxfAmjAAAD+9+m0UCTFr14B/vrwW689e7fA1V1ql6QORXUACswZ+LMUEtyg0DrE/UqAQiafzdlz7RMJ7k+MX1iB7CnhwB56Kg7xdQTUW82vRR4+DOycx4BGgKdhTCfYyC17SRFnkWh+CVOMvXHeZWs5rcKbelczRSKRMV9t3vJBHvg4Y/81mklDex9//7LMCIvuIYNOhOQnOAKcRgIh8+sBpkFmi0wuAA=="
+    },
+    "quanzhou-morning": {
+      "key": "quanzhou-morning",
+      "destinationId": "quanzhou",
+      "moment": "morning",
+      "alt": "高处俯瞰泉州西街，成片红瓦古厝沿长街铺展，两侧绿树簇拥，远处开元寺东西塔与现代城市天际线在薄霭中相映。",
+      "credit": {
+        "author": "Windmemories",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230130_West_Street,_Quanzhou.jpg",
+        "title": "20230130 West Street, Quanzhou.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/quanzhou/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/morning-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/quanzhou/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/morning-1280.webp",
+          "width": 1280
+        }
+      ],
+      "width": 1800,
+      "height": 1200,
+      "color": "#998e83",
+      "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASogABUAPvVmqk4qpaOiMAgBUB6JZACsISBcAjgNrCg4h37qxUKvWvv9pccNBAjbd2A9gAD+jDr44ucm9pkr3WcLD3Q062b+yi2pIUIt4LDHR64iM9O9LjGbjMDAbOa6E/xdSw4jE1b4H1kggUsU0dzVyqOJnpofQsWzjHP0CQAZBHaMaqdiZCdg1X4xZqJCTfJXa71iQRlEGwQ7/astfbcCRzcvIJ3c4/pcrC+t1CN0e7M+5lJk/qHk7Euwd/O12p3kw7DTcGDhYv3f8Im5Xy1NjP33Ka8KOaKfSSl0AAA="
+    },
+    "quanzhou-afternoon": {
+      "key": "quanzhou-afternoon",
+      "destinationId": "quanzhou",
+      "moment": "afternoon",
+      "alt": "泉州蟳埔村，头戴簪花围的两位阿嬷坐在街边闲话，橙红花朵与花色衣衫映着满店朱红盆桶，市井日常温暖鲜活。",
+      "credit": {
+        "author": "三猎",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%9F%B3%E5%9F%94%E5%A5%B35.jpg",
+        "title": "蟳埔女5.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/quanzhou/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/quanzhou/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/quanzhou/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/quanzhou/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 4670,
+      "height": 3109,
+      "color": "#6c5b56",
+      "lqip": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAADQBQCdASogABUAPvVkqk4qpaOiMAgBUB6JagC06Yu4xWSTjwM6X7/gF/ZnkX59TK/OxD4h5qpAAP7w30SSA2plPm4ddCWUwpW3xxL+4ATHiaT/JYz6LtYG+62qMtwfcb3xB3yWfePpLKsB2Y4ZHdajEndj9ExvGB27yX75TgE4u64LEt+Duqv6QhE+FcoaSJrszjGacsEPEoRM04Hts//UiBW0SWq+WpP5h3K/A93/336+SnC1vTbLnryFTyjDEBiSqsKbIWUb/+I9efX5JYPn9fz1803Ri0U+7+ksvrF1TrMaJal4upCnLnQ4HTy6vhf6G1fDAJilBgAA"
+    },
+    "quanzhou-night": {
+      "key": "quanzhou-night",
+      "destinationId": "quanzhou",
+      "moment": "night",
+      "alt": "泉州丰泽区的夜色，楼宇霓虹与街灯车灯沿宽阔道路铺开，深色行道树影与路面反光交织，城市在夜里缓缓流动。",
+      "credit": {
+        "author": "Smallpei",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FengzeDistrictnightview.jpg",
+        "title": "FengzeDistrictnightview.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/quanzhou/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/quanzhou/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/quanzhou/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/quanzhou/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/quanzhou/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 2898,
+      "height": 3866,
+      "color": "#261d15",
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBACdASoYACAAPtlco04oJaMiN+gBABsJYwC9WDJQzjBa0sWsvYMc8l9X/PssvEAA/vVnnoiWjXS4Bq1AuGo1p33fThTQHtmWI6x7PH1XJMHI840UIyTaJYK15mc9xk1V2VDBTZQEddS4ph2ukxRPp2TpQ/OAqRGUpUgTfVJM/4Iehp73J1wSZeJA29TT69Wv1u1/OJqIHzbRuICRy4NBj8kyLKjAAAA="
+    },
+    "chaoshan-morning": {
+      "key": "chaoshan-morning",
+      "destinationId": "chaoshan",
+      "moment": "morning",
+      "alt": "晴日下的潮州牌坊街，石牌坊矗立在大街深处，两侧骑楼与老字号店铺挂着灯笼招牌，游人三三两两悠然漫步。",
+      "credit": {
+        "author": "Sgnpkd",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paifangjie_(cropped).jpg",
+        "title": "Paifangjie (cropped).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/chaoshan/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/chaoshan/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/chaoshan/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/chaoshan/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 3204,
+      "height": 1814,
+      "color": "#7c756e",
+      "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAQBgCdASogABIAPvVuq0+qpqOiMBgIAVAeiUAWo3AXUBxH94BY0qaecO6vOdnzrZAzVHpkAEKyqoAAyW7rVV/DshViIZ7vGmRmDRVPyY7OPuB4gaoduOGyY6sE2mr7vh/K6cXdGduIFx6lZr8WWm2D9k0fI7agpN7K56OqLn8/R2tiqpTuo4y3U2gYthIEzo28V8P1xYvnxRkYqxB+HgY7RTYkLjGLSmKhL4+YtzBTFAfmT/QqlSkYKEcQOc6bAOa+8AAA"
+    },
+    "chaoshan-afternoon": {
+      "key": "chaoshan-afternoon",
+      "destinationId": "chaoshan",
+      "moment": "afternoon",
+      "alt": "汕头小公园开埠区的骑楼广场，弧形与放射状展开的南洋骑楼建筑群环抱开阔广场，红色亭阁与散步的市民相映，阴柔天光更显商埠旧韵。",
+      "credit": {
+        "author": "Sgnpkd",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiaogongyuan.jpg",
+        "title": "Xiaogongyuan.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/chaoshan/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/chaoshan/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/chaoshan/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/chaoshan/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 918,
+      "color": "#929390",
+      "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBACdASogAA8APvVmq04qpaQiMAgBUB6JZwDG9Yww5pt2kT87/Pr2RX4PMYAAAP5V1pEEmvWaxmlYI13cOKeY9eShW+bCb/p4gtuGWdr71ePxtS3Jrek3zgnexqd0XbQPs6okIP/g8UFRDSr+5EeOCzHktEDd8A/leq4qosF4N8LB6b7FSf44Nu5SeP+PN9/78EjS5ILM/DJbk/mNtvVuksXZZ/78M4gOgi10I3LxwAAA"
+    },
+    "chaoshan-night": {
+      "key": "chaoshan-night",
+      "destinationId": "chaoshan",
+      "moment": "night",
+      "alt": "汕头老城的夜晚，南洋风情骑楼被霓虹招牌与店铺灯火染成青绿、金橙与朱红，街边摩托静候，斑斓夜色里流淌着旧商埠的新烟火。",
+      "credit": {
+        "author": "marroyo12",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shantou_Old_Town_Nightime_(37481223501).jpg",
+        "title": "Shantou Old Town Nightime (37481223501).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/chaoshan/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/night-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/chaoshan/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/chaoshan/night-1280.webp",
+          "width": 1280
+        }
+      ],
+      "width": 1280,
+      "height": 853,
+      "color": "#404033",
+      "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASogABUAPulipk4pJaOiMAwBIB0JYgDE2Yyy33YEohInYx5BYa91XRBTwXng+yAA/vMNxW4B/JqnVRThkQmOsAZ7qs3pBx0MFB05/+EE3x+YIxZA93opnqlGHRdT8bpeoouv07ldWxLfA4aU3FkT9c3wcm+hAXfkB4ieDjW0XRcrasXO64swBwV+XLmitfjJOHoudyyJmlutOQ7nzvKFhIW2icKMjNLyg7e5gyJaiaKXWSoLPVmRHqxgwEwjMlAA"
+    },
+    "xiamen-morning": {
+      "key": "xiamen-morning",
+      "destinationId": "xiamen",
+      "moment": "morning",
+      "alt": "蓝天下的鼓浪屿历史老别墅，奶白色拱券门廊与雕花山花层层叠叠，朱红灯笼点缀其间，古树与邻屋衬出琴岛中西合璧的优雅。",
+      "credit": {
+        "author": "Rolfmueller",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulangyu_mansion_2011_12.jpg",
+        "title": "Gulangyu mansion 2011 12.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xiamen/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xiamen/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#7c8583",
+      "lqip": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAABwBQCdASogABUAPvVurFGqpiQiqAqpUB6JQA8ZwNn2v+nBgQS88WAPLeg+IO8NGTigBOUAAP7nKJ3Zj9iYxLs4LsA0BrKeN+Z1Q5BkghkaBGx7osh/mndat5q1NdsyJa/p/neaX/qcB112xR+c2SvgeSoq6upWlcGMWGixVDLj0jnR2IHwb1o1CiuVvJIiKBIlS/47dSJcSr+RPbQq/fIsCJJFk1dO9BYVQU14KSku4b8zXmVrGkmkuWpbrnMZkUEkJDL8h3XXQqu+Kc0A5jrflf99wyELYqXd9XcR7aCAAA=="
+    },
+    "xiamen-afternoon": {
+      "key": "xiamen-afternoon",
+      "destinationId": "xiamen",
+      "moment": "afternoon",
+      "alt": "厦门沙坡尾避风坞内，蓝黄相间的木质渔船密集停泊，岸边老屋与远处新楼交错，渔港旧时光与城市新貌在此相遇。",
+      "credit": {
+        "author": "mojojo.cn",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_boats_in_Shapowei,_Xiamen.jpg",
+        "title": "Fishing boats in Shapowei, Xiamen.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xiamen/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xiamen/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "color": "#626d62",
+      "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBQCdASogABIAPvVsrE+qpiQiMBgIAVAeiWoAtsgLfNBuicDdaWNtPwnntA03sbSjBAD8jtv8R0dWsTcS2pnG2CzDgiUbrb8xelWtFsN9hOuAXIzTORUvKYSHSvBlLFLy0obIDKuHwlgcsUlUSoaa7CV4ZJpCRaoiuDLKU1HDH3FcV3bpVc+I41lr7m/2rj/bjQRVPkSKJToqXHgmDhZQ8PA3uZG8gDPwfK8PzfC/dfxNElrz74saONuywRdJHPaVP5AA"
+    },
+    "xiamen-night": {
+      "key": "xiamen-night",
+      "destinationId": "xiamen",
+      "moment": "night",
+      "alt": "夜色中的厦门海湾，对岸高楼霓虹与沿岸灯火倒映在墨蓝水面，彩色灯影随波摇曳，几艘船只剪影静泊其间，鹭江夜色繁华而静谧。",
+      "credit": {
+        "author": "Popolon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiamen_night_Skyline_from_Gulangyu.JPG",
+        "title": "Xiamen night Skyline from Gulangyu.JPG",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xiamen/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xiamen/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xiamen/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xiamen/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1272,
+      "color": "#352c27",
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASogABUAPvVqrE4qpiQiMAgBUB6JZQDE2CHhiIr9esLjlbCHpUAAAP7r7KSbAMGuOhZUaKwddhyYNV9jK5TxKd3qjHiUwbNbeRVnsK0+Zt+gRo0b3GjEavEBVENfxCewlT/JWAAA"
+    },
+    "sanya-morning": {
+      "key": "sanya-morning",
+      "destinationId": "sanya",
+      "moment": "morning",
+      "alt": "三亚海湾的清晨，朝阳从海平线缓缓升起，橙红霞光染透天空与海面，两个人影沿着细浪轻拍的沙滩漫步。",
+      "credit": {
+        "author": "Tanya Dedyukhina",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanya_-_panoramio_(14).jpg",
+        "title": "Sanya - panoramio (14).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/sanya/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/sanya/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1375,
+      "color": "#876d56",
+      "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASogABcAPvVgqE8qpSOiMBgMAVAeiUAVgAIdn/QyT/yh0DQdD0M7Fv4AAP5S2AHzAAtqZEj7PScMAFlaOrVJYowIkHV4UrL2CLfo8WBs+Sd554GjXMkitIGuGdsayWNxnpxpjVxqMDU6ROhYgbiEkI1qAAA="
+    },
+    "sanya-afternoon": {
+      "key": "sanya-afternoon",
+      "destinationId": "sanya",
+      "moment": "afternoon",
+      "alt": "三亚蜈支洲岛的海滩，奶白色细沙缓缓伸入澄澈浅海，海水由近岸的透明浅青渐变为远处的碧蓝，礁石小岛与岸边红顶屋舍在晴空下相映成画。",
+      "credit": {
+        "author": "Lovelanlan",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wuzhizhou_Island_-_01.jpg",
+        "title": "Wuzhizhou Island - 01.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/sanya/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/sanya/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1275,
+      "color": "#cde4e7",
+      "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBACdASogABUAPuVgqk4pJaQiMAwBIByJZAC7L9SFJZgdZPZdye/7sKpqgAD+8Ygf/BjS7l5HxGSWaHAoTzalwN0sEJoCl+t1X8gCdIDXQR+9IeD6dWzfT/Dr5Z59wTL0Kp32VSZc3Zx8ain7hRQS+bvrpt0AAAA="
+    },
+    "sanya-night": {
+      "key": "sanya-night",
+      "destinationId": "sanya",
+      "moment": "night",
+      "alt": "三亚湾的夜晚，沿岸现代楼宇亮起霓虹与金色灯带，璀璨灯火倒映在墨蓝海面上，金色波光随水波轻轻摇曳。",
+      "credit": {
+        "author": "我乃野云鹤",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Gulf_of_Sanya_by_night_1.jpg",
+        "title": "The Gulf of Sanya by night 1.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/sanya/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/sanya/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/sanya/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/sanya/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#2d2a21",
+      "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAAAQBgCdASogABgAPvVusVEqpiSiqAqpUB6JYgDM8QE+2CJWaLLYWA0BgGadAXQkmOcNz+2aOFXd4WgA/vm/o6DHeNNKWf/Iibe3zrFWWdXSw3SzRpX7cBEiCcnCH7mlwjFI8cOOkKOty/3emS6brw1a8bFyZ8W3hKzkL0L8sofhJn58lIKLh2JR2Ed6ne6pYESwEYBDOvgNdQKnjeRtmOquO8+UgERz3mFVWWyrVaAqSj/nAzefAJm1fOD0/6sHnARY67BTJcFgAA=="
+    },
+    "xishuangbanna-morning": {
+      "key": "xishuangbanna-morning",
+      "destinationId": "xishuangbanna",
+      "moment": "morning",
+      "alt": "西双版纳热带植物园的雨林步道，高大乔木撑起浓密绿荫，林下蕨类与阔叶植物层层铺展，游人沿着木栈道走向林深处。",
+      "credit": {
+        "author": "Yumeto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20251225_Tropical_rainforest_in_the_Xishuangbanna_Tropical_Botanical_Garden,_Chinese_Academy_of_Sciences.jpg",
+        "title": "20251225 Tropical rainforest in the Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xishuangbanna/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xishuangbanna/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#4b4e3a",
+      "lqip": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACwBQCdASogABgAPvVqrFAqpiQisBgIAVAeiWMAvk2oJS2Hej8iXpZWCiP6X3TI0oxbDcV2/AAA/r5EezVJ+g514bOuJVfaik0EfFcOtKfShazq5QZYsl7i05cMG03YQKIUaRTt+9rkS6bopNmCJ5syBYpwRJzq3eEBVUDI5gNuAsJVZ9sTy3IqcibIm2v8n4cQ79SnSYhML/bQ9jgDyLw9ngk62CJfD8QWvuEhwkwmPTdosgE1149NuUrUS8HNTSEPh3WIba0Gto5RX+3xA1zbIJl84AAA"
+    },
+    "xishuangbanna-afternoon": {
+      "key": "xishuangbanna-afternoon",
+      "destinationId": "xishuangbanna",
+      "moment": "afternoon",
+      "alt": "西双版纳傣族园的金色尖顶建筑，重檐层叠、金饰熠熠，在蓝天白云下格外璀璨，花圃与热带绿植簇拥四周，游人走入画中。",
+      "credit": {
+        "author": "Zhangzhugang",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jinghong_Xishuangbanna_Daizu_Yuan_20250809_143054.jpg",
+        "title": "Jinghong Xishuangbanna Daizu Yuan 20250809 143054.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xishuangbanna/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xishuangbanna/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#93928f",
+      "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASogABgAPvVmrlAqpSQisBgIAVAeiWYApxQQ8DgfX7/w1lp4sWom9iQksldxiIAAAP7eqXviTeGOyGcCtdrkp5Qn9OMVzqAmbT2f8i0W6vLfl/yZ3P4oUGM8YnzBeuM2pkp9N5+xD/FEDPk+xV6sKvVPaaGEy8YeZ6o6N4gZgavMH5JbcNhu/QV1K3qcBfc9tnJyJffHJ6ahs4qu4TjkAlb6j17RoRdYp51Pvb/ygWBbAAAA"
+    },
+    "xishuangbanna-night": {
+      "key": "xishuangbanna-night",
+      "destinationId": "xishuangbanna",
+      "moment": "night",
+      "alt": "西双版纳告庄西双景的夜市华灯初上，彩色伞棚与露天摊位连成一片璀璨灯海，游人摩肩接踵，热带冬夜满是滚烫的烟火气。",
+      "credit": {
+        "author": "Roller Coaster Philosophy",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%91%8A%E5%BA%84%E8%A5%BF%E5%8F%8C%E6%99%AF_2026-04-02_07.jpg",
+        "title": "告庄西双景 2026-04-02 07.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/xishuangbanna/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/xishuangbanna/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/xishuangbanna/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/xishuangbanna/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1446,
+      "color": "#3c382f",
+      "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASogABgAPuFepU4opSOiN/qoARAcCUAVS82A61Z2lbZ5yzk9qWqOg631oB709aPr4FgA/qaUwAnerY8ILs+rxKMOXTwWH1o3RxpjHIER60vnlYffVU83bFcTSBOXU1u1liPjNfQKajBEZ7Ye8D37WBlq9Pr/FYt/qlAOinPRVbqGsnfWq/0zS6+F+ZSXg/zq6nHeE7hXvEEyW7hpC4ggGW3rnzKxv0kburfsIPiQZQ+mVAcAdHnUzjI/1HhqXNKL+5yUztDtnHFiSgpAKz1GwmXzNgEB4NCf6L64XkuCAAA="
+    }
+  }
+}

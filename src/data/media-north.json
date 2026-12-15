@@ -1,0 +1,955 @@
+{
+  "generatedAt": "2026-12-15T11:30:04.428Z",
+  "images": {
+    "mohe-morning": {
+      "key": "mohe-morning",
+      "destinationId": "mohe",
+      "moment": "morning",
+      "alt": "寒雾笼罩的漠河北极村，厚雪覆满木屋屋顶，几根烟囱升起炊烟，霜雾中的林线与窗内灯火朦胧相映。",
+      "credit": {
+        "author": "funcn",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%9E%81%E6%9D%91%E7%9A%84%E7%AB%A5%E8%AF%9D%E4%B8%96%E7%95%8C_QQ696847_-_panoramio_(2).jpg",
+        "title": "File:北极村的童话世界 QQ696847 - panoramio (2).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/mohe/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/morning-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/mohe/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/morning-1280.webp",
+          "width": 1280
+        }
+      ],
+      "width": 1280,
+      "height": 995,
+      "color": "#5c6378",
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABkAPvVorE6qpiQiMAgBUB6JZQC7AB6E2dF8EvDnEec04U7p1e0WQZhxAADKke/wFCKuPaXldSy1kmNQ0TT9oPGfJiJ2kO0QSRJbpZLXRIwV/DXAuPzfK9PXjau/UIdJX/4TYL3tsBygMtJmZvm7xOK77XgtUQfyyAF0gA1AAA=="
+    },
+    "mohe-afternoon": {
+      "key": "mohe-afternoon",
+      "destinationId": "mohe",
+      "moment": "afternoon",
+      "alt": "漠河北极村冰封的江岸上，刻着红色「神州北极」的巨石立在积雪与坚冰旁，厚冰向远处低缓的林山延伸，天色清冷。",
+      "credit": {
+        "author": "fsyzh",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%B7%9E%E5%8C%97%E6%9E%81_-_panoramio.jpg",
+        "title": "File:神州北极 - panoramio.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/mohe/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/mohe/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/mohe/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/mohe/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 2560,
+      "height": 1920,
+      "color": "#759199",
+      "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABgAPvVurVGqpiQiqAqpUB6JQBUegiS/KjEqTqowEVz26PblVDvJWaDgAP5SyEhqqxcOCDqZWwFrectdHIuzP6qDRoiWMfo1kkeBzfW1OSyVL7O6IdBs9oc+edbaPMRKqyspANDhSevCbsAhER/ZHOBRKrALpdD5OOsI2f8nKYcp/zUNI2RmnEnGnEgA"
+    },
+    "mohe-night": {
+      "key": "mohe-night",
+      "destinationId": "mohe",
+      "moment": "night",
+      "alt": "深蓝夜色中的漠河北极村，厚雪压顶的木屋透出暖黄窗灯与冷青门光，烟囱升起的炊烟被灯光染亮，身后是朦胧雪山。",
+      "credit": {
+        "author": "funcn",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%9E%81%E6%9D%91%E7%9A%84%E7%AB%A5%E8%AF%9D%E4%B8%96%E7%95%8C_QQ696847_-_panoramio.jpg",
+        "title": "File:北极村的童话世界 QQ696847 - panoramio.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/mohe/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/night-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/mohe/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/mohe/night-1280.webp",
+          "width": 1280
+        }
+      ],
+      "width": 1280,
+      "height": 853,
+      "color": "#182135",
+      "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQBACdASogABUAPu1gp04ppaOiN/VYATAdiUATpmhY19Wyz5h3qVlNyyKTScuAAAD+93tVlTjd26JfUss4uUMWg5ycje2PWah0pC+h18ehUkntnogDkMvjrYP+0gHYrlvzx2LFDE28eyEHXcZwQ7a5rph8B6SbCM9WB+Cmpzf/PvR2uAkY6rBeOp8AAA=="
+    },
+    "harbin-morning": {
+      "key": "harbin-morning",
+      "destinationId": "harbin",
+      "moment": "morning",
+      "alt": "冬日低斜阳光洒在哈尔滨中央大街的面包石路面上，薄雪与残雪覆着街面，行人裹着厚衣从欧式历史建筑间走过，树影被拉得很长。",
+      "credit": {
+        "author": "Fredrik Rubensson",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harbin_Central_Street_20121225.jpg",
+        "title": "File:Harbin Central Street 20121225.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/harbin/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/harbin/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 4912,
+      "height": 3264,
+      "color": "#787478",
+      "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASogABUAPvVoq04qpiQiMAgBUB6JZwAASfJc9ng0SV3eKaQPswE/3lpf1wAA/Z0sw8t2tYD5eOyRRnm6bjt5GK7TFW2nz3L1VBMImF86ripmX6Ljx/gjZ1jtrmqFvVqy9IUTF612WGDKmt9MYDd/5Kc7g6Mv7p5OxpUpHvZbMgmvrmwaZZRQId8D4YaxBbyIZcm+LAAA"
+    },
+    "harbin-afternoon": {
+      "key": "harbin-afternoon",
+      "destinationId": "harbin",
+      "moment": "afternoon",
+      "alt": "白昼天光下，哈尔滨冰雪大世界的冰砌城堡与塔楼晶莹泛青，透亮的冰砖、拱门、台阶与栏杆层层相连，雪地点缀其间。",
+      "credit": {
+        "author": "Tracy Hunter",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harbin_Ice_and_Snow_Festival_2013.jpg",
+        "title": "File:Harbin Ice and Snow Festival 2013.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/harbin/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/harbin/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 4000,
+      "height": 3000,
+      "color": "#8d99a4",
+      "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACQBQCdASogABgAPvVusFEqpiSiqAqpUB6JZQCw7y6o2dwhxkFMjlrhF+fjWFGzLiYpG5kCAAD+tYHWvvegHpNPx7aPU68ddFiGlcfusTIsGutS5qkCV9Eg1xp8TLQE37BR07/67k86gCvUiTL9ROZ/wQ4E83X4Stm24ULro/0FnKS6KaebCA82qkNB3ix/nwAmcEaUFBid4g7gKdXi9jXc3HLhD8dbgyYEC+CyYLE7Ff/KNSr6tNx8u6kw0CWwfjlboS0qUAAAAA=="
+    },
+    "harbin-night": {
+      "key": "harbin-night",
+      "destinationId": "harbin",
+      "moment": "night",
+      "alt": "暮色转入蓝调的哈尔滨冰雪大世界，高耸的主冰雕在深蓝天空下亮起暖金与冷青灯火，游人剪影聚集在冰砌台阶前。",
+      "credit": {
+        "author": "Garosio33",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harbin_Ice_%26_Snow_Festival_2026_-_Main_sculpture.jpg",
+        "title": "File:Harbin Ice & Snow Festival 2026 - Main sculpture.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/harbin/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/harbin/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/harbin/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/harbin/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 3024,
+      "height": 4032,
+      "color": "#6b6e84",
+      "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBQCdASoYACAAPvVsrVGqpaQiqAqpUB6JbACdMoR14N65/jeeHoe7lBQPJr53pHHuTDQ+0AD+yvu17kgItJ3gVyWyT34KzCXHVBVhpr+1I1dRBeyhy99qkxyt7B2mGTe/JmRiViOihXWWycs2A3jE53ix+F6Cy3A/1T+j51JAhllBv+YGAqCW0xwXjGLeIi3WTjKXFdQ1P+p3KHobuNl303vr3HEAtOnjduoYxXE8uYzdi8Vk/9NiQKlozpPEBxAAAA=="
+    },
+    "changbaishan-morning": {
+      "key": "changbaishan-morning",
+      "destinationId": "changbaishan",
+      "moment": "morning",
+      "alt": "长白山冬日的天池冰封雪覆，阳光在积雪的湖面上洒下碎银般的反光，四周雪岭与黑褐色火山岩环抱湖面，天空清澈。",
+      "credit": {
+        "author": "Farm",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baekdu_Mountain_Winter.jpg",
+        "title": "File:Baekdu Mountain Winter.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/changbaishan/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/changbaishan/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#8a979b",
+      "lqip": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAADwBQCdASogABUAPvVurU+qpqQiMBgIAVAeiWMArDNC5cwLf5Pe6UcApZhOug640QxOMHQwK/tXAAD3sXxUlyZPE+nRcVV2LUuApJ5REwbhzMaPPZI1WsILjfTsAsGXZTc6hwzq9OEQPW+m5O8wz0XP0F9VqUwgss7A56UZucS+IXH1ZSrfVpwzsqQgx+V8jvbhUROv4V8wg5fhYtf9ftHjMNjB9mwdMy0Yyj+kjHcAizKj32Cr0nPTxuwlBZjTSA/uLL5zhxdsI3hNf0xRHzDp1OkZoW5UYNPy8PapOdqZ/ITlSoGrGE1jMdPKwbgAAAA="
+    },
+    "changbaishan-afternoon": {
+      "key": "changbaishan-afternoon",
+      "destinationId": "changbaishan",
+      "moment": "afternoon",
+      "alt": "长白山聚龙温泉的山谷里，白色蒸汽从暖褐与青灰色的矿物岩面升腾，木栈道上游人撑伞驻足，四周绿树成荫。",
+      "credit": {
+        "author": "Antigng",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E7%99%BD%E6%B8%A9%E6%B3%89-2017-08-25_1.jpg",
+        "title": "File:长白温泉-2017-08-25 1.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/changbaishan/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/changbaishan/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "color": "#9e9f9d",
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASogABIAPvVoqk4qpiOiMAgBUB6JZwDPoCHn5bEdnCANwEqEs/AT0s8DuADeYv60fprp1m4yL6lKtau+5O1OB0kKOP2RmEcr4f7TJDGRW/wZ8xJlz7u1tATTUXVJdkl8STl9BL3R8SM54mYY6rGcAA=="
+    },
+    "changbaishan-night": {
+      "key": "changbaishan-night",
+      "destinationId": "changbaishan",
+      "moment": "night",
+      "alt": "落日余晖铺满长白山／白头山的黄昏天空，紫红与橙金色晚霞层层漫开，一名游客的剪影立于山脊的栏杆立柱之间。",
+      "credit": {
+        "author": "Roman Harak",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_Korea_-_Sunset_at_Mt._Paekdu_(5194927867).jpg",
+        "title": "File:North Korea - Sunset at Mt. Paekdu (5194927867).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/changbaishan/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/changbaishan/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/changbaishan/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/changbaishan/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#59494d",
+      "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASogABUAPvVmq04qpaQiMAgBUB6JZQDCoSAC/buagzjurs+jXzPb089JwAD9QlthSkU99UIyTQp2Q/CZqefTTMPqypQW9G2iUwT78TACbewuZ/bPMrPSXygRC8wHDxSI5/C4O81u4A+mwxkfmDB3vk8M/5mcloQo3maSK0Y/AEeGpcS2UedmcSAtm9AAAA=="
+    },
+    "hemu-morning": {
+      "key": "hemu-morning",
+      "destinationId": "hemu",
+      "moment": "morning",
+      "alt": "二月雪后的禾木村全景，从观景台俯瞰，厚雪覆盖的木屋屋顶沿谷地铺展，远处雪岭与寒林环抱，天空澄澈。",
+      "credit": {
+        "author": "Leeinm",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemu_Village_in_the_snow.jpg",
+        "title": "File:Hemu Village in the snow.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/hemu/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/hemu/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#6d87a6",
+      "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADQBACdASogABUAPvVoq04qpiQiMAgBUB6JQBdgZcssEKoWkO7RXtodwyXLKdxBgAD3BsQdc2q8u1JoEz1GU3Vc/CmN0NY1PlMftblGNrR/WuRZn1VSum7h+uNibWsjSfUhc2NdXyQo2Zeb79DQq4bt/RLfWle2yJrEeH1zPVUQYYudAlZ5DqbKPmTDz++WcKcrAWbHEcQnQi08Mef+A1x8zWgJ0/axeMG5lcy5CDNxevzy+BQuxZcqBFCUsaCAAAA="
+    },
+    "hemu-afternoon": {
+      "key": "hemu-afternoon",
+      "destinationId": "hemu",
+      "moment": "afternoon",
+      "alt": "禾木村外的雪坡与远方雪岭，起伏的蓝调积雪上光影柔和，远处雪峰峰脊镀着一层淡金粉色余晖，天色清朗。",
+      "credit": {
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture7.jpg",
+        "title": "File:Snow Scenery in Altay Prefecture, Xinjiang, China, picture7.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/hemu/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/hemu/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#6b91c3",
+      "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBACdASogABgAPulkrE4pJiSiMAwBIB0JZgCdMoACsIbTBM7DcEVZqAHZ8pMIgMAA/rveSgPMiNGNxP/jTtbqDUEz/FDYO1p7vDuTvOF8CZ3/p+a3fGLptEM3KVof6x5F8KNzUE2zk1qWbDuMK1PpBkxOXePvXZ12QNiR+0Gy73uDZVsQZKDVGMZQEyd8CEkgAAAA"
+    },
+    "hemu-night": {
+      "key": "hemu-night",
+      "destinationId": "hemu",
+      "moment": "night",
+      "alt": "蓝调暮色中的禾木雪村，厚雪覆着木屋与屋顶，一处窗口亮起暖黄灯光，木栏边彩旗在深蓝冷调里格外鲜明。",
+      "credit": {
+        "author": "Huangdan2060",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture9.jpg",
+        "title": "File:Snow Scenery in Altay Prefecture, Xinjiang, China, picture9.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/hemu/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/hemu/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/hemu/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/hemu/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1444,
+      "color": "#425d8f",
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBQCdASogABgAPvV4slOqpySiqAgBUB6JYgCpI+YEpeAQ7nY2Y0oh0IM6oH3cpkUgRAAA/tkNuDp9bud1zVwKIdk8W/tTu/y2oMX9eg5W+5L+Fz0zkOFXH5H/qxtdVLzNNIYmay0H4aWi/K4YKt3e/Tttn27CayXNZrXsPk2R4Fi2OudIFTn3Xi0Xl/2HCbIPPawTFiiCHoyb5SYF6qYSwpM4CFsSh2QAAA=="
+    },
+    "beijing-morning": {
+      "key": "beijing-morning",
+      "destinationId": "beijing",
+      "moment": "morning",
+      "alt": "大雪纷飞的故宫太和殿，白雪覆满层层琉璃瓦与汉白玉台基，红墙在飞雪中格外沉静，游人撑伞缓行。",
+      "credit": {
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_in_snow_(20220318153307).jpg",
+        "title": "File:Hall of Supreme Harmony in snow (20220318153307).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/beijing/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/beijing/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#c9c3c5",
+      "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASogABUAPu1kqE4ppaQiN/VYATAdiWUAyrRFXu+0pe3jKE4/K3jm/GxAV+2TQUAA/vTR1lAyKvaK2S0q9R4urobEIObrURNXg5duFhZ62wW3AhaiBlflFEQykLarFuZHqrL7lKMUXNAINBsvHsRmV5TMQXt+Iy4iZBY2Ap3oBns+wwoncNHbvesAALZgIAAA"
+    },
+    "beijing-afternoon": {
+      "key": "beijing-afternoon",
+      "destinationId": "beijing",
+      "moment": "afternoon",
+      "alt": "晴冬的北京什刹海冰场，冰面上人们滑冰嬉戏，彩色旗饰沿围栏排开，远处疏朗的树影与老城屋宇映在清朗天光下。",
+      "credit": {
+        "author": "Uuongkinghe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BB%80%E5%88%B9%E6%B5%B7%E5%86%B0%E5%9C%BA_20240115.jpg",
+        "title": "File:什刹海冰场 20240115.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/beijing/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/beijing/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#9eacba",
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASogABUAPvVkrVCqpSQqsBgIAVAeiWUAsOwQ70OgeZPUaPFkfa0mMAD+w4ohnEvV9ClYXvIl6qn0OBO97K+TRtMMuKUJO3hMRiZpmt3vYPTxz3VL28aGanImvuz2yLpbEAGvJZeVMlt2Qec+VgdJeCUBJ6r2SyK2G3J8GS0tCbRAAA=="
+    },
+    "beijing-night": {
+      "key": "beijing-night",
+      "destinationId": "beijing",
+      "moment": "night",
+      "alt": "老北京紫铜炭火锅的特写：铜烟囱口热气升腾，锅内汤底翻滚、白雾弥漫，四周摆满鲜切羊肉卷、肥牛与饼点，一双木筷正伸向锅中。",
+      "credit": {
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Instant-boiled_mutton_hot_pot_at_Yangfang_Shengli_(20200111153612).jpg",
+        "title": "File:Instant-boiled mutton hot pot at Yangfang Shengli (20200111153612).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/beijing/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/beijing/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/beijing/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/beijing/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#8c7a70",
+      "lqip": "data:image/webp;base64,UklGRi4BAABXRUJQVlA4ICIBAABwBgCdASogABUAPvVkqk4qpaOiMAgBUB6JYgCnGAgXQDrOHdDtw104j3zm5ZVeINV/GXfjN/nWhQURAgAA/i5jmvXVGHt0QqBrtWB1jGAFsxEgZ/RB40UNTJoTvi8AmUTJwrQJeG7oW0FWxsIM4ept9Z8nJKbKtmXrBA/WFAPhYboDsiJz7eDVXadS7yA7GfGhIuHQqGf3jK4BGNNgQByXUGI3+A5KQ5UwRSt45hxr9bwvmkxyxLKqWaJohN+sFv9hfHqkD/vsN7Yvdzbh1yCpd+pNY84byQLK/Sd8BrYNaWQl+lvD6Yjs+jQbtfiTNUNiXci3K+RY5A1MqU6rjj5dB7QaQFSC++bsWeris4/QxrB3ZgQZuxrKJlB2xK1zH5yQAA=="
+    },
+    "lhasa-morning": {
+      "key": "lhasa-morning",
+      "destinationId": "lhasa",
+      "moment": "morning",
+      "alt": "清晨的金色阳光斜照布达拉宫，红白宫墙与山顶金顶被镀上暖金，赭色岩石山体与远处淡蓝山影在薄云下格外分明。",
+      "credit": {
+        "author": "Coolmanjackey",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%B8%83%E8%BE%BE%E6%8B%89%E5%AE%AB-2.jpg",
+        "title": "File:布达拉宫-2.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lhasa/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lhasa/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1277,
+      "color": "#827f7a",
+      "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBQCdASogABUAPvVurVGqpiQiqAqpUB6JZwCvDBEbZAkwZAQEXC5aGdZ+D526VRHsAAD9zqd9zKT2/L4SUnKvh8h1iLmaxufIXDh0S0T1QPTREsi8Q8f7mAEAFEw4s82FHf5yF6Ya2XUq9QEWG0C0xbbAThsjqGVkkeNCF4uPgLIed0fkWwUGtzCDUAEWFaO26tmyw7uy4AAA"
+    },
+    "lhasa-afternoon": {
+      "key": "lhasa-afternoon",
+      "destinationId": "lhasa",
+      "moment": "afternoon",
+      "alt": "拉萨八廓街的晴天街景，白色藏式楼宇配着彩绘窗楣与红幡，行人、居民与游客在商铺与石板街巷间往来，天蓝云白。",
+      "credit": {
+        "author": "钉钉",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barkhor_1.jpg",
+        "title": "File:Barkhor 1.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lhasa/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lhasa/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "color": "#868385",
+      "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBQCdASogABIAPvVqrE4qpiQiMAgBUB6JYwDI1BtrzcvHhkKUqCUJkkZTYayla9kWQwAA4n21CWrFNaNy0jOSbmgHVNpoVsYGT9DFMg9O4L0nBKHT5YZJx4NYG42Abr9PKAdsi8br5tRrePEwNLhNsxe7eZyLkzLgQfjESSwv/T4i5KitwrUHBVEjkZAMlRL2sCmBxQpk7kppFrc9SzlE+Epk3LKZoryulDBEuMAgezSpNbsBUP7T4T5RnO7D/jrWDcfphlgAAA=="
+    },
+    "lhasa-night": {
+      "key": "lhasa-night",
+      "destinationId": "lhasa",
+      "moment": "night",
+      "alt": "夜幕下的拉萨布达拉宫灯火通明，金橙与洁白的宫殿倒映在前景水面，岸边树影与暖色路灯剪影横卧深蓝夜空下。",
+      "credit": {
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lhasa-Potala-nachts-22-2014-gje.jpg",
+        "title": "File:Lhasa-Potala-nachts-22-2014-gje.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lhasa/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lhasa/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lhasa/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lhasa/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#272222",
+      "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBACdASogABUAPvVmqk4qpaOiMAgBUB6JYwDGfd3A9EDvfA8nwDZYR7+tH/kgAAD+8MtCmcJlHC5bYb8Dl/bmP6AI8oB1q/TqB54JIAIeWMPSNQztTmV4R4IIGQQYjs2Crj7TTguhFi9PsxQfgp2tc3+y27dw/inbQonSm0SX4Cy0lJnYdhiJfzb+0k4Fhwt1KPKqXIWzCnZMgD0xfD/M2O7KGE+bbuQdil45PHYAAA=="
+    },
+    "lijiang-morning": {
+      "key": "lijiang-morning",
+      "destinationId": "lijiang",
+      "moment": "morning",
+      "alt": "暖金色低光洒在玉龙雪山锯齿般的岩峰上，裸岩被染成赭橙与玫瑰金，峰后云霞泛着柔粉，前景是暗绿色的山林。",
+      "credit": {
+        "author": "Rod Waddington from Kergunyah, Australia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jade_Dragon_Snow_Mountain_(50830457312).jpg",
+        "title": "File:Jade Dragon Snow Mountain (50830457312).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lijiang/morning-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/morning-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/morning-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lijiang/morning-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/morning-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/morning-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1280,
+      "color": "#8d897e",
+      "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASogABUAPvVmrFAqpSQisBgIAVAeiUAWo2y1/8WxEWxp4CspNnb7mVQGyk5VSQ6EAP7fwjxdJ9ozWoE+sjrEbQlLWSTZjD2H4kHlTwvyJeEo1dB1Aocr1ytm+a18Q0Enkl9Zj49SuAIvAE00zV07FOd7As4YaUF9MI9/OGX1X+j94WoGOeZNmtN4kxP3c6Cvg5dzjlCiQC2RUYaX1sHSO7FAiP6ZT6myGxLldbBeCHjaaaQCfbVRc2A4yaiYYAAA"
+    },
+    "lijiang-afternoon": {
+      "key": "lijiang-afternoon",
+      "destinationId": "lijiang",
+      "moment": "afternoon",
+      "alt": "晴日下的丽江大研古城水巷，清澈渠水映着蓝天绿树与青瓦木楼的倒影，小石桥横跨水面，两岸花木葱茏，远处行人沿石径往来。",
+      "credit": {
+        "author": "randomre",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lijiang_ancient_city,_Yunnan,_China.jpg",
+        "title": "File:Lijiang ancient city, Yunnan, China.jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lijiang/afternoon-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/afternoon-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/afternoon-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lijiang/afternoon-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/afternoon-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/afternoon-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1440,
+      "color": "#6f7875",
+      "lqip": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAABQBgCdASogABgAPvVqrVAqpaQisBgIAVAeiUAWHeYKDuTPfLONZze96ZidiTF5PWjX4eA/Z14Q2dev4AD+m9yt+kW/0L+rY0QBwrnabm2eyYhBsFcfBXXA2NaozywqqPYPqM+bd8hFoqrshWnksoQZIfxfr0ffJP/ytm1v2N63pD9hg/4NOKyDjaQ6sEd3zhzzTDSbxFSKJ/Y2AoNloiYe8WRAJp/tOq+CnaijpGqhqKT+nz0v3iF5FI2ctLtVZsPoHouia1j1FX+fbQJfNTfV8S5gNeNWx8WcKERfaKrZYzeTxo4hvBlTTlbf2HgAuf/BFm2baSTrH751pOuj1WE9z4kWCXFGMRkIkHIwGAAAAA=="
+    },
+    "lijiang-night": {
+      "key": "lijiang-night",
+      "destinationId": "lijiang",
+      "moment": "night",
+      "alt": "入夜的丽江大研古城水巷，沿渠而建的两层木楼被金黄灯火通明照亮，石拱桥卧在水上，橙金、翠绿与冷白的灯影在渠水中粼粼摇曳。",
+      "credit": {
+        "author": "Luca Casartelli",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_of_Lijiang_(21201716141).jpg",
+        "title": "File:Old Town of Lijiang (21201716141).jpg",
+        "modifications": "缩放并转换为 AVIF/WebP；页面展示时叠加调色与构图裁切"
+      },
+      "avif": [
+        {
+          "src": "media/lijiang/night-640.avif",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/night-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/night-1920.avif",
+          "width": 1920
+        }
+      ],
+      "webp": [
+        {
+          "src": "media/lijiang/night-640.webp",
+          "width": 640
+        },
+        {
+          "src": "media/lijiang/night-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "media/lijiang/night-1920.webp",
+          "width": 1920
+        }
+      ],
+      "width": 1920,
+      "height": 1271,
+      "color": "#624525",
+      "lqip": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAADQBgCdASogABUAPvVsqk+qpiOiMBgIAVAeiWwAnTlBDC0xAkimBQMW8Zl3KePUUPbnYRmfBP1y+VrMN8Lf3AgA/u0kamuzXPjT90WV2NGWPy96wUtP4MBA5K4cGRcTVmReIH5OSUBCMhepj8EQjzDEbQiwkTwJpEg9mFTZu09pSldBo/6QsPNusOxBTDvgrTaVscA63hEM5QHtpWeoDhAQm05t8enV9QKJziYtvZq+IACqM7DST8PawWAbi2zV/GpMhX1eRuF2ZNo/Tk5xMRvUnUAxkk5SZrqOvs0oXbl1w72Fb+UUaw8rFdhHYPKcLGqf86n/h/QVkUvL6/0T2iNWyRz3EsKJpCWLB0DNV+SWu0SqwSMney3K3Ln1/mvv1Nn9Rl25uvFjmOqOa3kn/Vq1RG66EAAA"
+    }
+  }
+}

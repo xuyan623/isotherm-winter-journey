@@ -1,0 +1,17 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.main {
+  position: relative;
+  overflow: clip;
+}
+
+.lazyChapter {
+  min-height: 72svh;
+  background: var(--ink);
+}

@@ -1,0 +1,1183 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   《等温线》ISOTHERM — atlas first screen / 活体等温场与冬游罗盘
+   颜色仅用 tokens.css 的六色、墨色阶与同名透明变体；字体仅用
+   --font-display（思源宋体）与 --font-sans（思源黑体）。没有圆角卡片、
+   没有玻璃模糊，只有地图标注牌与一枚圆形仪表。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.atlas {
+  --atlas-pad: clamp(1.125rem, 3.4vw, 3.5rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: max(100vh, 44rem);
+  min-height: max(100svh, 44rem);
+  /* Fixed global header clearance; kept as real padding-top for the measured layout. */
+  padding-top: var(--header-height);
+  overflow: clip;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+}
+
+/* Same-family polar-night gradient under the canvas: no white first frame. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 72% at 68% 40%, color-mix(in srgb, var(--ink-soft) 74%, transparent) 0%, transparent 68%),
+    radial-gradient(ellipse 38% 46% at 82% 69%, color-mix(in srgb, var(--ember) 13%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 48% at 58% 19%, color-mix(in srgb, var(--frost) 8%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 46%, var(--ink) 100%);
+}
+
+.canvas,
+.fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fallback {
+  overflow: hidden;
+}
+
+/* ── Masthead: giant Songti logotype + restrained instrument labels ───────── */
+
+.masthead {
+  position: relative;
+  z-index: 4;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--atlas-pad));
+  margin-top: clamp(1.15rem, 4.4vh, 3.1rem);
+  margin-inline: var(--atlas-pad);
+  pointer-events: none;
+  user-select: none;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--frost);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kickerLatin {
+  padding-left: 0.04em;
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.44em;
+}
+
+.kickerRule {
+  display: block;
+  width: 2.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ember), var(--gold));
+}
+
+.kickerIssue {
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.title {
+  display: flex;
+  align-items: flex-start;
+  margin: clamp(0.8rem, 1.55vh, 1.2rem) 0 0 -0.052em;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 16.2vw, 19rem);
+  font-weight: 900;
+  letter-spacing: -0.038em;
+  line-height: 0.88;
+}
+
+.titleChar {
+  position: relative;
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 0.045em 0.07em color-mix(in srgb, var(--ink-deep) 68%, transparent));
+}
+
+/* “温”字下缘自纸白沉入日光金、再暖成余烬橙。 */
+.titleWarm {
+  background: linear-gradient(176deg, var(--paper) 22%, var(--paper) 36%, var(--gold) 72%, var(--ember) 106%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* “线”字下缘凝成冰芯青，像一条冷锋穿过字形。 */
+.titleLine {
+  background: linear-gradient(177deg, var(--paper) 26%, var(--paper) 42%, var(--frost) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.taglineRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.2vw, 1.1rem);
+  margin-top: clamp(1.05rem, 2.5vh, 1.7rem);
+}
+
+.taglineRule {
+  flex: none;
+  width: clamp(2.5rem, 4.6vw, 4.75rem);
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--frost) 24%, transparent), var(--frost));
+}
+
+.tagline {
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.4vw, 1.275rem);
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: 0 1px 0.75rem color-mix(in srgb, var(--ink-deep) 85%, transparent);
+}
+
+.taglineZero {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mastheadSeal {
+  margin-left: 0.05rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cinnabar) 70%, transparent), 0 0.2rem 0.8rem color-mix(in srgb, var(--ink-deep) 60%, transparent);
+}
+
+/* ── Constellation leaders: true coordinates → decluttered annotation plates ── */
+
+.leaders {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leader {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.leaderLine {
+  stroke: color-mix(in srgb, var(--accent) 58%, var(--paper));
+  stroke-opacity: 0.62;
+  stroke-width: 0.85;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--dur-fast) var(--ease-out), stroke-opacity var(--dur-fast) var(--ease-out);
+}
+
+.leaderHalo {
+  fill: var(--accent);
+  opacity: 0.1;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.leaderAnchor {
+  fill: var(--ink-deep);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  transition: stroke var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+}
+
+.leaderCore {
+  fill: var(--paper);
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.leaderLit .leaderLine {
+  stroke: var(--paper);
+  stroke-opacity: 0.96;
+  stroke-width: 1.05;
+}
+
+.leaderLit .leaderHalo {
+  opacity: 0.3;
+  animation: atlas-pulse 1.35s var(--ease-out) infinite;
+}
+
+.leaderLit .leaderAnchor {
+  fill: var(--ink);
+  stroke: var(--paper);
+}
+
+.leaderLit .leaderCore {
+  fill: var(--gold);
+}
+
+.leaderDim {
+  opacity: 0.26;
+}
+
+.leaderDim .leaderHalo {
+  opacity: 0;
+}
+
+/* ── Fourteen real HTML buttons ───────────────────────────────────────────── */
+
+.beacons {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.beacon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.4rem 0 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--ink) 86%, transparent);
+  box-shadow: 0 0.25rem 0.8rem color-mix(in srgb, var(--ink-deep) 58%, transparent);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    filter var(--dur-base) var(--ease-out);
+}
+
+.beaconSeal {
+  flex: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 18%, transparent);
+}
+
+.beaconText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.0625rem;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.beaconName {
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.16;
+}
+
+.beaconTemp {
+  color: color-mix(in srgb, var(--frost) 84%, var(--paper));
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.16;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .beacon:not(:disabled):hover,
+  .beacon:not(:disabled):focus-visible {
+    z-index: 6;
+    border-color: color-mix(in srgb, var(--accent) 68%, var(--paper));
+    background: var(--ink);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+      0 0 1.35rem color-mix(in srgb, var(--accent) 25%, transparent),
+      0 0.35rem 0.9rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
+  }
+}
+
+.beacon:focus-visible {
+  z-index: 7;
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-color: var(--paper);
+  background: var(--ink);
+}
+
+.beaconLit {
+  z-index: 6;
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--paper));
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 0 1.35rem color-mix(in srgb, var(--accent) 25%, transparent),
+    0 0.35rem 0.9rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
+}
+
+.beacon:disabled,
+.beacon[aria-disabled='true']:disabled {
+  opacity: 0.3;
+  filter: saturate(0.32);
+  border-color: color-mix(in srgb, var(--paper) 12%, transparent);
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ── South China Sea inset: tiny observatory corner plate ─────────────────── */
+
+.inset {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.24rem 0.3rem 0.18rem 0.4rem;
+  border-left: 1px solid var(--line-strong);
+  color: var(--frost);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.insetCaption {
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  padding-left: 0.1em;
+  white-space: nowrap;
+}
+
+.insetSvg {
+  display: block;
+  flex: none;
+  width: 4.25rem;
+  height: auto;
+  overflow: hidden;
+}
+
+.insetLand {
+  fill: color-mix(in srgb, var(--ink-soft) 76%, var(--frost) 24%);
+  fill-opacity: 0.46;
+  stroke: color-mix(in srgb, var(--frost) 75%, transparent);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.insetDashes line {
+  stroke: var(--gold);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  opacity: 0.86;
+}
+
+.insetReefs circle {
+  fill: var(--frost);
+}
+
+.insetNote {
+  color: var(--fg-faint);
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  letter-spacing: 0.28em;
+  line-height: 1.2;
+  padding-left: 0.28em;
+}
+
+/* ── Winter Compass console: an instrument strip, never a card stack ──────── */
+
+.console {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.6vw, 2.75rem);
+  margin-top: auto;
+  padding: clamp(0.95rem, 2.1vh, 1.3rem) var(--atlas-pad) clamp(1rem, 2.1vh, 1.4rem);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--ink) 78%, transparent) 24%, var(--ink) 100%);
+}
+
+.console::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--atlas-pad);
+  right: var(--atlas-pad);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--frost) 68%, transparent) 0%,
+    var(--line) 24%,
+    var(--line-strong) 50%,
+    color-mix(in srgb, var(--gold) 52%, transparent) 80%,
+    color-mix(in srgb, var(--ember) 76%, transparent) 100%
+  );
+}
+
+.compassPanel {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 56rem;
+}
+
+.compassHead {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 1.45rem;
+  margin-bottom: 0.62rem;
+  line-height: 1.2;
+}
+
+.compassName {
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.compassLatin {
+  color: color-mix(in srgb, var(--frost) 72%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.59375rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  white-space: nowrap;
+}
+
+.thermalLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin-left: 0.35rem;
+  color: var(--fg-faint);
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.legendLabel {
+  line-height: 1;
+}
+
+.legendCold {
+  display: block;
+  width: 2.1rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--frost), var(--paper));
+}
+
+.legendWarm {
+  display: block;
+  width: 2.1rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--ember));
+}
+
+.legendZero {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.fieldCaption {
+  margin-left: 0.15rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+  color: var(--fg-faint);
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.readout {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.moodRow {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 52rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.moodButton {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 3.05rem;
+  padding: 0.55rem 0.55rem 0.6rem;
+  border-radius: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.moodButton:last-child {
+  border-right: 1px solid var(--line);
+}
+
+.moodButton:hover:not(.moodActive) {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--paper) 7%, transparent);
+}
+
+.moodIcon {
+  flex: none;
+  opacity: 0.92;
+}
+
+.moodLabel {
+  line-height: 1.2;
+}
+
+.moodCount {
+  margin-left: 0.08rem;
+  color: var(--fg-faint);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.moodActive {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.moodActive .moodIcon {
+  color: var(--ember);
+  opacity: 1;
+}
+
+.moodActive .moodCount {
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
+}
+
+.moodButton:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ── Ember compass dial: the primary random invitation ────────────────────── */
+
+.dial {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  min-width: 8rem;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.dialFace {
+  position: absolute;
+  inset: 11px;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 27%,
+    color-mix(in srgb, var(--gold) 46%, var(--ember)) 0%,
+    var(--ember) 54%,
+    color-mix(in srgb, var(--ember) 78%, var(--ink)) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper) 40%, transparent),
+    inset 0 0 0 0.3rem color-mix(in srgb, var(--cinnabar) 24%, transparent),
+    0 0.45rem 1.5rem color-mix(in srgb, var(--ink-deep) 74%, transparent),
+    0 0 1.8rem color-mix(in srgb, var(--ember) 28%, transparent);
+  transition: box-shadow var(--dur-base) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+
+.dialRing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dialRail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper) 26%, transparent);
+  stroke-width: 0.8;
+}
+
+.dialTicks {
+  transform-box: view-box;
+  transform-origin: 66px 66px;
+  transition: transform 700ms var(--ease-out);
+}
+
+.dial:hover:not(:disabled) .dialTicks {
+  transform: rotate(15deg);
+}
+
+.dialTickMinor {
+  stroke: var(--paper);
+  stroke-opacity: 0.48;
+  stroke-width: 0.8;
+}
+
+.dialTickMajor {
+  stroke: var(--paper);
+  stroke-opacity: 0.94;
+  stroke-width: 1.35;
+}
+
+.dialPointer {
+  transform-box: view-box;
+  transform-origin: 66px 66px;
+  transition: transform 520ms var(--ease-out);
+}
+
+.dialPointer path {
+  fill: var(--paper);
+  filter: drop-shadow(0 0 1.2px color-mix(in srgb, var(--gold) 70%, transparent));
+}
+
+.dial:hover:not(:disabled):not(.dialSeeking) .dialPointer {
+  transform: rotate(24deg);
+}
+
+.dial:hover:not(:disabled) .dialFace {
+  filter: brightness(1.055);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper) 52%, transparent),
+    inset 0 0 0 0.3rem color-mix(in srgb, var(--cinnabar) 22%, transparent),
+    0 0.5rem 1.7rem color-mix(in srgb, var(--ink-deep) 76%, transparent),
+    0 0 2.4rem color-mix(in srgb, var(--ember) 46%, transparent);
+}
+
+.dial:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.dial:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.dial:disabled {
+  cursor: progress;
+}
+
+.dialSweep {
+  position: absolute;
+  inset: 11px;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 268deg,
+    color-mix(in srgb, var(--paper) 30%, transparent) 334deg,
+    color-mix(in srgb, var(--paper) 72%, transparent) 357deg,
+    transparent 360deg
+  );
+}
+
+.dialInner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+  transform: translateY(-0.04em);
+}
+
+.dialWord {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-right: -0.18em;
+  line-height: 1.2;
+}
+
+.dialWordStrong {
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  font-size: 1.4375rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  margin-right: -0.07em;
+  line-height: 1.18;
+}
+
+.dialMicro {
+  margin-top: 0.36rem;
+  padding-left: 0.22em;
+  color: color-mix(in srgb, var(--ink-deep) 78%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dialMicro::after {
+  content: '· · ·';
+}
+
+.dialSeeking .dialPointer {
+  animation: atlas-dial-needle var(--spin-duration) cubic-bezier(0.15, 0.68, 0.19, 1) both;
+}
+
+.dialSeeking .dialTicks {
+  animation: atlas-dial-ticks var(--spin-duration) cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+.dialSeeking .dialSweep {
+  animation: atlas-dial-sweep var(--spin-duration) linear both;
+}
+
+.dialSeeking .dialFace {
+  animation: atlas-dial-heat 520ms ease-in-out infinite alternate;
+}
+
+.dialSeeking:disabled {
+  cursor: progress;
+}
+
+@keyframes atlas-dial-needle {
+  from {
+    transform: rotate(var(--dial-from));
+  }
+  to {
+    transform: rotate(var(--dial-to));
+  }
+}
+
+@keyframes atlas-dial-ticks {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-210deg);
+  }
+}
+
+@keyframes atlas-dial-sweep {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  16% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0.2;
+    transform: rotate(1080deg);
+  }
+}
+
+@keyframes atlas-dial-heat {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.09);
+  }
+}
+
+@keyframes atlas-pulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 0.16;
+    transform: scale(1.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.05);
+  }
+}
+
+/* ── Compact desktop / tablet landscape: tighten console rhythm ───────────── */
+
+@media (max-width: 1179.98px) and (min-width: 720px) {
+  .compassHead {
+    gap: 0.6rem;
+  }
+
+  .compassLatin {
+    display: none;
+  }
+
+  .fieldCaption {
+    display: none;
+  }
+
+  .dial {
+    width: 7.25rem;
+    height: 7.25rem;
+    min-width: 7.25rem;
+  }
+
+  .dialWord {
+    font-size: 1.0625rem;
+  }
+
+  .dialWordStrong {
+    font-size: 1.28rem;
+  }
+
+  .dialMicro {
+    font-size: 0.5rem;
+    margin-top: 0.3rem;
+  }
+
+  .moodButton {
+    font-size: 0.875rem;
+    gap: 0.32rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 720px) {
+  .thermalLegend {
+    display: none;
+  }
+
+  .moodButton {
+    min-height: 2.875rem;
+  }
+
+  .moodCount {
+    display: none;
+  }
+}
+
+/* ── Mobile portrait: title-led layout, two-column dial console ───────────── */
+
+@media (max-width: 719.98px) {
+  .atlas {
+    min-height: max(100vh, 44rem);
+    min-height: max(100svh, 44rem);
+  }
+
+  .masthead {
+    max-width: calc(100% - 2 * var(--atlas-pad));
+    margin-top: clamp(0.7rem, 2.4vh, 1.15rem);
+  }
+
+  .kicker {
+    gap: 0.58rem;
+    font-size: 0.59375rem;
+    letter-spacing: 0.19em;
+  }
+
+  .kickerLatin {
+    letter-spacing: 0.36em;
+  }
+
+  .kickerRule {
+    width: 1.65rem;
+  }
+
+  .kickerIssue {
+    letter-spacing: 0.16em;
+  }
+
+  .title {
+    margin-top: 0.63rem;
+    font-size: clamp(4.4rem, 23.5vw, 6.6rem);
+    line-height: 0.9;
+  }
+
+  .taglineRow {
+    margin-top: 0.72rem;
+    gap: 0.58rem;
+  }
+
+  .taglineRule {
+    width: 1.45rem;
+  }
+
+  .tagline {
+    font-size: 0.9375rem;
+    letter-spacing: 0.065em;
+    line-height: 1.35;
+  }
+
+  .mastheadSeal {
+    margin-left: -0.05rem;
+    transform: rotate(-4deg) scale(0.84);
+  }
+
+  .beacon {
+    gap: 0.3rem;
+    padding: 0 0.26rem 0 0.2rem;
+    box-shadow: 0 0.2rem 0.6rem color-mix(in srgb, var(--ink-deep) 60%, transparent);
+  }
+
+  .beaconName {
+    font-size: 0.78125rem;
+    letter-spacing: 0.045em;
+  }
+
+  .beaconTemp {
+    font-size: 0.625rem;
+    letter-spacing: 0;
+  }
+
+  .inset {
+    gap: 0.04rem;
+    padding: 0.2rem 0.22rem 0.12rem 0.34rem;
+  }
+
+  .insetCaption {
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+
+  .insetSvg {
+    width: 3.25rem;
+  }
+
+  .insetNote {
+    display: none;
+  }
+
+  .console {
+    align-items: center;
+    gap: 0.82rem;
+    padding: 0.72rem var(--atlas-pad) max(0.88rem, env(safe-area-inset-bottom));
+  }
+
+  .compassPanel {
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .compassHead {
+    gap: 0.35rem;
+    min-height: 1.25rem;
+    margin-bottom: 0.48rem;
+  }
+
+  .compassName {
+    font-size: 0.96875rem;
+    letter-spacing: 0.13em;
+  }
+
+  .compassLatin,
+  .thermalLegend,
+  .fieldCaption {
+    display: none;
+  }
+
+  .readout {
+    padding-left: 0.3rem;
+    color: var(--frost);
+    font-size: 0.6875rem;
+    letter-spacing: 0.025em;
+  }
+
+  .moodRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    max-width: none;
+  }
+
+  .moodButton {
+    flex: none;
+    width: 100%;
+    min-height: 2.75rem;
+    height: 2.75rem;
+    justify-content: flex-start;
+    gap: 0.34rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    border: 0;
+  }
+
+  .moodButton:last-child {
+    border-right: 0;
+  }
+
+  .moodButton:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .moodButton:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .moodCount {
+    display: inline;
+    margin-left: auto;
+    font-size: 0.5625rem;
+  }
+
+  .dial {
+    width: 7rem;
+    height: 7rem;
+    min-width: 7rem;
+  }
+
+  .dialFace {
+    inset: 10px;
+  }
+
+  .dialWord {
+    font-size: 1rem;
+  }
+
+  .dialWordStrong {
+    font-size: 1.22rem;
+  }
+
+  .dialMicro {
+    margin-top: 0.28rem;
+    font-size: 0.46875rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-width: 389.98px) {
+  /* Compact annotation plates for narrow phones: text and temperature stay legible without overflow. */
+  .beacon {
+    gap: 0.22rem;
+    padding: 0 0.18rem 0 0.14rem;
+  }
+
+  .beaconName {
+    font-size: 0.75rem;
+  }
+
+  .beaconTemp {
+    font-size: 0.59375rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .taglineRule {
+    display: none;
+  }
+
+  .tagline {
+    font-size: 0.875rem;
+    letter-spacing: 0.045em;
+  }
+
+  .dial {
+    width: 6.65rem;
+    height: 6.65rem;
+    min-width: 6.65rem;
+  }
+
+  .console {
+    gap: 0.55rem;
+  }
+
+  .moodButton {
+    padding-inline: 0.38rem;
+    gap: 0.24rem;
+    font-size: 0.78125rem;
+  }
+
+}
+
+/* Lit anchor pulses are decorative; reduced motion keeps only the steady frame. */
+@media (prefers-reduced-motion: reduce) {
+  .leaderLit .leaderHalo,
+  .dialSeeking .dialPointer,
+  .dialSeeking .dialTicks,
+  .dialSeeking .dialSweep,
+  .dialSeeking .dialFace {
+    animation: none !important;
+  }
+}

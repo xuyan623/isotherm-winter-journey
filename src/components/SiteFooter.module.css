@@ -1,0 +1,107 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 5rem) var(--page-pad) max(1.5rem, env(safe-area-inset-bottom));
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse 70% 95% at 82% 12%, rgba(255, 210, 122, 0.08), transparent 60%),
+    radial-gradient(ellipse 55% 80% at 15% 100%, rgba(184, 241, 236, 0.08), transparent 65%),
+    var(--ink-deep);
+  border-top: 1px solid rgba(244, 241, 232, 0.12);
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.brand {
+  align-self: flex-start;
+}
+
+.tagline {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(244, 241, 232, 0.24);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.action:hover {
+  border-color: var(--frost);
+  background: rgba(184, 241, 236, 0.08);
+  color: var(--frost);
+}
+
+.giant {
+  max-width: var(--max-width);
+  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 18vw, 17rem);
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-text-stroke: 1px rgba(244, 241, 232, 0.16);
+}
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  max-width: var(--max-width);
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(244, 241, 232, 0.12);
+  color: rgba(244, 241, 232, 0.52);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 760px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .colophon {
+    flex-direction: column;
+  }
+}

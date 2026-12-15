@@ -1,0 +1,13 @@
+node_modules
+dist
+.cache
+test-results
+playwright-report
+coverage
+
+# Local delivery evidence, harness state and generated previews stay out of Git.
+artifacts/
+PROJECT-CARDS.md
+.dsh-meow/
+.DS_Store
+*.local

@@ -1,0 +1,779 @@
+/* Winter Gallery: paper-snow exhibition wall with a horizontally scrolled film roll. */
+
+.gallery {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: clip;
+  padding-block: clamp(4rem, 7.5vw, 7.25rem) clamp(4.5rem, 7.8vw, 7.75rem);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+/* Faint ink wash gives the paper wall a snowy, softly lit depth without fixing its colour. */
+.gallery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(92% 60% at 6% 0%, color-mix(in srgb, var(--fg) 5.5%, transparent) 0%, transparent 64%),
+    radial-gradient(70% 55% at 96% 4%, color-mix(in srgb, var(--fg) 3.2%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 2%, transparent) 0%, transparent 20%, transparent 80%, color-mix(in srgb, var(--fg) 3%, transparent) 100%);
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-inline: var(--page-pad);
+  padding-bottom: clamp(1.15rem, 2vw, 1.75rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.titleBlock {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: clamp(0.85rem, 1.5vw, 1.35rem);
+  color: var(--fg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+.kickerRule {
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background-color: var(--cinnabar);
+}
+
+.kickerLatin {
+  color: var(--fg-faint);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 4.9vw + 1.75rem, 7rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin-top: clamp(0.85rem, 1.4vw, 1.3rem);
+  color: var(--fg-muted);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 1.6rem);
+  padding-bottom: 0.15rem;
+}
+
+.filterState {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1vw, 0.9rem);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusMark {
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  background-color: var(--cinnabar);
+  transform: rotate(45deg);
+}
+
+.clearButton,
+.emptyAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.clearButton:hover,
+.emptyAction:hover {
+  background-color: transparent;
+  color: var(--fg);
+}
+
+.clearButton:active,
+.emptyAction:active {
+  transform: translateY(1px);
+}
+
+.nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navButton {
+  display: inline-grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--line-strong);
+  background-color: transparent;
+  color: var(--fg);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.navButton:hover:not(:disabled) {
+  border-color: var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.navButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.navButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.panel:focus-visible,
+.clearButton:focus-visible,
+.emptyAction:focus-visible,
+.navButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- Horizontal film roll ---------- */
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 1.65rem);
+  margin: 0;
+  padding: clamp(1.6rem, 2.6vw, 2.5rem) var(--page-pad) clamp(1.9rem, 3vw, 2.9rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page-pad);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  outline: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track[data-dragging='true'] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.track[data-dragging='true'] .panel {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* ---------- Film panel ---------- */
+
+.panel {
+  --rail-w: 0.875rem;
+  --caption-pad: clamp(0.9rem, 1.5vw, 1.35rem);
+  --panel-basis: clamp(18rem, 25vw, 26rem);
+  --panel-height: clamp(30rem, 65svh, 44rem);
+  --panel-bloom: clamp(2.25rem, 4.5vw, 4.75rem);
+  position: relative;
+  display: block;
+  flex: 0 0 var(--panel-basis);
+  min-width: 0;
+  height: var(--panel-height);
+  align-self: center;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  appearance: none;
+  background-color: var(--ink-raised);
+  color: var(--paper);
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0.15rem 0.45rem -0.1rem color-mix(in srgb, var(--ink) 22%, transparent),
+    0 1.6rem 2.8rem -1.7rem color-mix(in srgb, var(--ink) 52%, transparent);
+}
+
+.portrait {
+  --panel-basis: clamp(17.25rem, 23.5vw, 24rem);
+  --panel-height: clamp(31rem, 68svh, 45rem);
+}
+
+.landscape {
+  --panel-basis: clamp(22.5rem, 33vw, 34rem);
+  --panel-height: clamp(27rem, 61svh, 39rem);
+}
+
+.slender {
+  --panel-basis: clamp(15rem, 18.5vw, 19rem);
+  --panel-height: clamp(32rem, 71svh, 47rem);
+}
+
+.medium {
+  --panel-basis: clamp(19rem, 25.5vw, 27rem);
+  --panel-height: clamp(29rem, 65svh, 42rem);
+}
+
+.letterbox {
+  --panel-basis: clamp(24.5rem, 37vw, 39rem);
+  --panel-height: clamp(25.5rem, 60svh, 37rem);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ink-raised);
+  transform-origin: 50% 52%;
+  pointer-events: none;
+}
+
+/* ResponsivePhoto's colour-block fallback is a div; only that state needs centring. */
+.photo:global(.photo-fallback) {
+  display: grid;
+  place-items: center;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 34%, transparent) 0%, transparent 21%),
+    linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--ink) 66%, transparent) 56%, color-mix(in srgb, var(--accent-deep, var(--ink)) 92%, var(--ink)) 100%);
+}
+
+/* Fine film perforation rail on the leading edge. */
+.railPerf {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  width: var(--rail-w);
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--ink) 66%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
+}
+
+.railPerf::before {
+  content: '';
+  position: absolute;
+  inset: 0 0.26rem;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 0.62rem,
+    color-mix(in srgb, var(--paper) 64%, transparent) 0.62rem 1.16rem,
+    transparent 1.16rem 1.78rem
+  );
+}
+
+/* Hairline inner mount; keeps the photo feeling like a mounted print. */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0.55rem 0.55rem 0.55rem calc(var(--rail-w) + 0.45rem);
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
+  pointer-events: none;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.frameTag {
+  position: absolute;
+  top: var(--caption-pad);
+  left: calc(var(--rail-w) + var(--caption-pad));
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 1rem 0.46rem 0.62rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.58rem) 100%, 0 100%);
+  filter: drop-shadow(0 0.2rem 0.35rem color-mix(in srgb, var(--ink) 24%, transparent));
+  pointer-events: none;
+}
+
+.tagDot {
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 24%, transparent);
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.36rem, 0.7vw, 0.58rem);
+  padding:
+    clamp(1.1rem, 2vw, 1.6rem)
+    var(--caption-pad)
+    var(--caption-pad)
+    calc(var(--rail-w) + var(--caption-pad));
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+.originRule {
+  flex: none;
+  width: 1.15rem;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--paper) 42%, transparent);
+}
+
+.latitude {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.45rem, 0.75vw, 0.68rem);
+  min-width: 0;
+}
+
+.name {
+  min-width: 0;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-size: clamp(1.45rem, 9.8cqi, 2.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+  text-shadow: 0 0.1rem 1rem color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.seal {
+  margin-inline-start: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: clamp(0.15rem, 0.5vw, 0.4rem);
+  padding-top: clamp(0.6rem, 1vw, 0.85rem);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.temperature {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  min-width: 0;
+}
+
+.temperature > svg {
+  flex: none;
+  opacity: 0.82;
+}
+
+.tempLabel {
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.tempValue {
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.enter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.28rem;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.enter > svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* ---------- Empty wall ---------- */
+
+.empty {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: clamp(15rem, 38svh, 22rem);
+  margin: clamp(1.6rem, 2.6vw, 2.5rem) var(--page-pad) clamp(1.9rem, 3vw, 2.9rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.75rem, 4.5vw, 3.5rem) clamp(2rem, 4.5vw, 3.5rem) clamp(2.75rem, 5.5vw, 4.5rem);
+  border: 1px solid var(--line-strong);
+  background-color: var(--panel);
+}
+
+.empty::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0.8rem;
+  width: 0.7rem;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 0.55rem,
+    color-mix(in srgb, var(--fg) 24%, transparent) 0.55rem 1rem,
+    transparent 1rem 1.55rem
+  );
+  pointer-events: none;
+}
+
+.emptyMark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-muted);
+}
+
+.emptyTitle {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.emptyHint {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+.empty .emptyAction {
+  margin-top: 0.85rem;
+}
+
+/* ---------- Pointer hover and keyboard focus bloom (motion-safe only) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition: flex-basis var(--dur-slow) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .photo {
+    transform: scale(1.002);
+    transition: transform 1.35s var(--ease-out);
+  }
+
+  .panel:focus-visible {
+    flex-basis: calc(var(--panel-basis) + var(--panel-bloom));
+    z-index: 3;
+    box-shadow:
+      0 0.2rem 0.6rem -0.1rem color-mix(in srgb, var(--ink) 24%, transparent),
+      0 2.2rem 3.4rem -1.6rem color-mix(in srgb, var(--ink) 58%, transparent);
+  }
+
+  .panel:focus-visible .photo {
+    transform: scale(1.045);
+  }
+
+  .panel:focus-visible .enter {
+    color: var(--paper);
+  }
+
+  .panel:focus-visible .enter > svg {
+    transform: translateX(0.2rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .track:not([data-dragging='true']) .panel:hover {
+    flex-basis: calc(var(--panel-basis) + var(--panel-bloom));
+    z-index: 2;
+    box-shadow:
+      0 0.2rem 0.6rem -0.1rem color-mix(in srgb, var(--ink) 24%, transparent),
+      0 2.2rem 3.4rem -1.6rem color-mix(in srgb, var(--ink) 58%, transparent);
+  }
+
+  .track:not([data-dragging='true']) .panel:hover .photo {
+    transform: scale(1.045);
+  }
+
+  .track:not([data-dragging='true']) .panel:hover .enter {
+    color: var(--paper);
+  }
+
+  .track:not([data-dragging='true']) .panel:hover .enter > svg {
+    transform: translateX(0.2rem);
+  }
+
+  .track:not([data-dragging='true']) .panel:hover::after {
+    border-color: color-mix(in srgb, var(--paper) 42%, transparent);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .masthead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(1.1rem, 3vw, 1.6rem);
+  }
+
+  .side {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0.75rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    padding-block: clamp(3.25rem, 11vw, 4.5rem) clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .masthead {
+    gap: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .kicker {
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.24em;
+  }
+
+  .subtitle {
+    margin-top: 0.8rem;
+    letter-spacing: 0.26em;
+  }
+
+  .side {
+    gap: 0.75rem;
+  }
+
+  .filterState {
+    gap: 0.5rem;
+  }
+
+  .status {
+    padding: 0 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .clearButton,
+  .emptyAction {
+    padding: 0 0.85rem;
+  }
+
+  .track {
+    gap: 0.875rem;
+    padding-block: 1.15rem 1.6rem;
+  }
+
+  .panel {
+    --rail-w: 0.8rem;
+    --caption-pad: 0.95rem;
+    --panel-bloom: 1.75rem;
+    box-shadow:
+      0 0.1rem 0.35rem -0.05rem color-mix(in srgb, var(--ink) 22%, transparent),
+      0 1.15rem 1.9rem -1.2rem color-mix(in srgb, var(--ink) 50%, transparent);
+  }
+
+  .portrait {
+    --panel-basis: min(76vw, 25.5rem);
+    --panel-height: clamp(28rem, 67svh, 40rem);
+  }
+
+  .landscape {
+    --panel-basis: min(77.5vw, 26.5rem);
+    --panel-height: clamp(26rem, 61svh, 36rem);
+  }
+
+  .slender {
+    --panel-basis: min(74vw, 25rem);
+    --panel-height: clamp(29rem, 71svh, 42rem);
+  }
+
+  .medium {
+    --panel-basis: min(75.5vw, 26rem);
+    --panel-height: clamp(27rem, 64svh, 39rem);
+  }
+
+  .letterbox {
+    --panel-basis: min(78vw, 27rem);
+    --panel-height: clamp(26rem, 60svh, 36rem);
+  }
+
+  .panel::after {
+    inset: 0.45rem 0.45rem 0.45rem calc(var(--rail-w) + 0.4rem);
+  }
+
+  .origin {
+    gap: 0.45rem;
+    letter-spacing: 0.14em;
+  }
+
+  .originRule {
+    width: 0.9rem;
+  }
+
+  .tempLabel {
+    font-size: 0.65rem;
+  }
+
+  .tempValue {
+    font-size: 0.8125rem;
+  }
+
+  .enter {
+    font-size: 0.72rem;
+  }
+
+  .empty {
+    margin-block: 1.15rem 1.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .kickerLatin {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+}

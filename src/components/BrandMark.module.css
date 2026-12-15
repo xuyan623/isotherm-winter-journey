@@ -1,0 +1,63 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  color: var(--paper, #f4f1e8);
+}
+
+.glyph {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+}
+
+.word {
+  font-family: var(--font-display, 'Noto Serif SC', serif);
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.latin {
+  margin-left: 0.15rem;
+  padding-left: 0.7rem;
+  border-left: 1px solid currentColor;
+  color: var(--frost, #b8f1ec);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.2;
+  opacity: 0.88;
+}
+
+.compact .word {
+  font-size: 1.1rem;
+}
+
+.compact .glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .glyph {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .word {
+    font-size: 1.08rem;
+    letter-spacing: 0.03em;
+  }
+
+  .latin {
+    display: none;
+  }
+}
