@@ -380,8 +380,8 @@ export function WinterGallery({
                       className={styles.photo}
                       imgClassName={styles.photoImg}
                       sizes="(max-width: 640px) 80vw, (max-width: 1100px) 50vw, 40rem"
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      loading="lazy"
+                      fetchPriority="low"
                     />
                     <span className={styles.scrim} aria-hidden="true" />
                     <span className={styles.railPerf} aria-hidden="true" />

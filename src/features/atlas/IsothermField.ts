@@ -4,7 +4,7 @@
  * React owns data and accessibility; this class owns the single full-screen
  * draw call, rAF loop and all GPU resources. Nothing here calls setState.
  *  - Time, pointer, hover focus and random-search focus are smoothed in uniforms.
- *  - rAF is paused when off-screen (IntersectionObserver) or tab-hidden.
+ *  - rAF is paused when off-screen, tab-hidden, or covered by a modal dialog.
  *  - prefers-reduced-motion renders one static frame; mood changes repaint once.
  *  - destroy() cancels frames, removes listeners and deletes GPU objects.
  */
@@ -77,6 +77,7 @@ export class IsothermField {
   private lastFrame = 0;
   private inView = true;
   private reduced = false;
+  private occluded = false;
 
   private time = 0;
   private moodField: MoodField;
@@ -262,6 +263,13 @@ export class IsothermField {
     }
   }
 
+  /** A full-screen native modal hides the atlas; stop GPU work until it closes. */
+  setOccluded(occluded: boolean): void {
+    if (this.destroyed || occluded === this.occluded) return;
+    this.occluded = occluded;
+    this.updateRunning();
+  }
+
   /** Hover/focus on a destination: spotlight its true projected coordinate. */
   setBeaconFocus(point: IsothermPoint | null): void {
     if (this.destroyed) return;
@@ -321,7 +329,7 @@ export class IsothermField {
   private updateRunning(): void {
     if (this.destroyed) return;
     const visible = document.visibilityState !== 'hidden';
-    const shouldRun = !this.reduced && this.inView && visible;
+    const shouldRun = !this.reduced && this.inView && visible && !this.occluded;
     if (shouldRun && !this.running) {
       this.running = true;
       this.lastFrame = performance.now();

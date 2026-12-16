@@ -1,6 +1,6 @@
 /** 冰火对决 — bipolar polar-night stage with a diagonal temperature seam and a dual spectrum. */
 
-import { useMemo, useState, type ChangeEvent, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties } from 'react';
 import { Icon } from '../../components/Icon';
 import { ResponsivePhoto } from '../../components/ResponsivePhoto';
 import { Seal } from '../../components/Seal';
@@ -131,11 +131,28 @@ function SpectrumRow({ row, left, right }: SpectrumRowProps) {
  */
 export function DuelSection({ destinations, media, pair, onPairChange, onOpenDestination }: DuelSectionProps) {
   const [split, setSplit] = useState<number>(SPLIT_LIMITS.initial);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [stageNearViewport, setStageNearViewport] = useState<boolean>(() => typeof IntersectionObserver === 'undefined');
 
   const resolvedPair = normalizeDuelPair(pair, destinations);
   const left = destinations.find((destination) => destination.id === resolvedPair[0]);
   const right = destinations.find((destination) => destination.id === resolvedPair[1]);
   const rows = useMemo(() => (left && right ? getCompareRows(left, right) : []), [left, right]);
+
+  // Native lazy loading alone may still prefetch photos far below the fold.
+  // Mount them only once the duel approaches the viewport, then keep them for swaps.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || stageNearViewport) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setStageNearViewport(true);
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [left?.id, right?.id, stageNearViewport]);
 
   if (!left || !right) return null;
 
@@ -200,7 +217,7 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
   } as CssVars;
 
   return (
-    <section id="duel" className={styles.section} aria-labelledby="duel-title" data-testid="duel-section">
+    <section ref={sectionRef} id="duel" className={styles.section} aria-labelledby="duel-title" data-testid="duel-section">
       <header className={styles.header}>
         <div className={styles.heading}>
           <p className={styles.eyebrow}>
@@ -254,14 +271,17 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
           data-testid="duel-layer-right"
         >
           <div key={rightPhoto?.key ?? `${right.id}-missing`} className={styles.photoSwap}>
-            <ResponsivePhoto
-              image={rightPhoto}
-              alt={rightPhoto?.alt ?? `${right.name}冬境影像`}
-              sizes="100vw"
-              className={styles.photoFill}
-              imgClassName={styles.photoImg}
-              loading="eager"
-            />
+            {stageNearViewport ? (
+              <ResponsivePhoto
+                image={rightPhoto}
+                alt={rightPhoto?.alt ?? `${right.name}冬境影像`}
+                sizes="100vw"
+                className={styles.photoFill}
+                imgClassName={styles.photoImg}
+                loading="lazy"
+                fetchPriority="low"
+              />
+            ) : null}
           </div>
           <span key={`${right.id}-${rightPhoto?.key ?? 'none'}-scrim`} className={styles.scrim} aria-hidden="true" />
         </div>
@@ -274,14 +294,17 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
           data-testid="duel-layer-left"
         >
           <div key={leftPhoto?.key ?? `${left.id}-missing`} className={styles.photoSwap}>
-            <ResponsivePhoto
-              image={leftPhoto}
-              alt={leftPhoto?.alt ?? `${left.name}冬境影像`}
-              sizes="100vw"
-              className={styles.photoFill}
-              imgClassName={styles.photoImg}
-              loading="eager"
-            />
+            {stageNearViewport ? (
+              <ResponsivePhoto
+                image={leftPhoto}
+                alt={leftPhoto?.alt ?? `${left.name}冬境影像`}
+                sizes="100vw"
+                className={styles.photoFill}
+                imgClassName={styles.photoImg}
+                loading="lazy"
+                fetchPriority="low"
+              />
+            ) : null}
           </div>
           <span key={`${left.id}-${leftPhoto?.key ?? 'none'}-scrim`} className={styles.scrim} aria-hidden="true" />
         </div>

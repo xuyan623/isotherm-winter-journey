@@ -2,7 +2,9 @@
  * ISOTHERM resource budget evidence.
  * Measures the production build referenced by dist/index.html (gzip level 9) and
  * cross-checks the browser's own PerformanceResourceTiming entries after first load.
- * Gate: first-screen JS + CSS gzip <= 300KB. Fonts and images are reported separately.
+ * Gates: JS + CSS gzip <= 200 KiB; <= 2 subset fonts; no 1280/1920 photos fetched at
+ * first load; total wire bytes (resources + document) <= 1 MiB. Categories are also
+ * written to artifacts/screenshots/performance-budget.json for before/after review.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +39,7 @@ interface ResourceEntry {
   duration: number;
 }
 
-test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分开记录实际传输量', async ({ page }, testInfo) => {
+test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤200KiB、最多 2 个字体子集、无首屏外高清大图、总传输 ≤1MiB', async ({ page }, testInfo) => {
   const projectRoot = process.cwd();
   const distDir = path.join(projectRoot, 'dist');
   const indexFile = path.join(distDir, 'index.html');
@@ -76,7 +78,9 @@ test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分�
   const cssGzip = sum(cssAssets.map((asset) => asset.gzipBytes));
   const jsCssRawBytes = jsRaw + cssRaw;
   const jsCssGzipBytes = jsGzip + cssGzip;
-  const budgetBytes = 300 * 1024;
+  const budgetBytes = 200 * 1024;
+  const fontBudgetBytes = 640 * 1024;
+  const wireBudgetBytes = 1024 * 1024;
 
   // Browser-side measurement of the real first load from the preview server.
   const diag = trackDiagnostics(page);
@@ -137,10 +141,25 @@ test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分�
   const browserFonts = group('font');
   const browserImages = group('image');
   const browserOther = resources.filter((entry) => !['script', 'stylesheet', 'font', 'image'].includes(entry.category));
+  const totalWireBytes = sum(resources.map((entry) => entry.transferSize)) + (navigation?.transferSize ?? 0);
+  const initialHighResImages = browserImages.files.filter((entry) => /-(?:1280|1920)\.(?:avif|webp)$/i.test(entry.name));
 
   const report = {
     measuredAt: new Date().toISOString(),
-    gate: { rule: 'first-screen JS + CSS gzip <= 300KB', budgetBytes, budgetKiB: 300, passed: jsCssGzipBytes <= budgetBytes },
+    gate: {
+      rule: 'JS+CSS gzip <= 200 KiB; subset fonts <= 2 files / 640 KiB; no initial HD photos; wire <= 1 MiB',
+      budgetBytes,
+      budgetKiB: 200,
+      fontBudgetBytes,
+      wireBudgetBytes,
+      passed:
+        jsCssGzipBytes <= budgetBytes &&
+        browserFonts.count > 0 &&
+        browserFonts.count <= 2 &&
+        browserFonts.transferBytes <= fontBudgetBytes &&
+        initialHighResImages.length === 0 &&
+        totalWireBytes <= wireBudgetBytes,
+    },
     build: {
       distIndex: 'dist/index.html',
       compression: 'node:zlib gzipSync level 9',
@@ -162,6 +181,12 @@ test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分�
       images: browserImages,
       other: browserOther,
     },
+    firstLoad: {
+      totalWireBytes,
+      fonts: { files: browserFonts.count, transferBytes: browserFonts.transferBytes },
+      images: { files: browserImages.count, transferBytes: browserImages.transferBytes },
+      initialHighResImages,
+    },
   };
   ensureArtifactsDir();
   const reportFile = path.join(ARTIFACTS_DIR, 'performance-budget.json');
@@ -179,7 +204,8 @@ test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分�
       jsGzipKiB: Math.round((jsGzip / 1024) * 10) / 10,
       cssGzipKiB: Math.round((cssGzip / 1024) * 10) / 10,
       jsCssGzipKiB: report.build.jsCssGzipKiB,
-      budgetKiB: 300,
+      budgetKiB: 200,
+      totalWireKiB: Math.round(totalWireBytes / 1024),
       browserFonts: browserFonts.count + ' files / ' + Math.round(browserFonts.transferBytes / 1024) + ' KiB transfer',
       browserImages: browserImages.count + ' files / ' + Math.round(browserImages.transferBytes / 1024) + ' KiB transfer',
       browserScriptsEncodedKiB: Math.round(browserScripts.encodedBytes / 1024),
@@ -188,6 +214,28 @@ test('[A13-budget] 首屏资源预算：JS+CSS gzip ≤300KB，字体/图片分�
   });
 
   await expectCleanWithReport(testInfo, diag);
-  expect(jsCssGzipBytes, 'JS+CSS gzip ' + jsCssGzipBytes + ' bytes (' + report.build.jsCssGzipKiB + ' KiB) exceeds 300KB budget').toBeLessThanOrEqual(budgetBytes);
+  expect(jsCssGzipBytes, 'JS+CSS gzip ' + jsCssGzipBytes + ' bytes (' + report.build.jsCssGzipKiB + ' KiB) exceeds 200 KiB budget').toBeLessThanOrEqual(budgetBytes);
   expect(browserFonts.count, 'first load should fetch self-hosted font subsets').toBeGreaterThan(0);
+  expect(browserFonts.count, 'first load should use only the two local subset faces').toBeLessThanOrEqual(2);
+  expect(browserFonts.transferBytes, 'subset font transfer exceeds 640 KiB').toBeLessThanOrEqual(fontBudgetBytes);
+  expect(initialHighResImages, 'below-fold 1280/1920 photos must not load during the first screen').toEqual([]);
+  expect(totalWireBytes, 'first-load wire bytes exceed 1 MiB').toBeLessThanOrEqual(wireBudgetBytes);
+});
+
+test('[A13-atlas-pause] 打开冬境切片时暂停底层等温场，关闭后恢复渲染', async ({ page }, testInfo) => {
+  const diag = trackDiagnostics(page);
+  await gotoApp(page, '/');
+  await waitForAtlas(page);
+  await waitForFonts(page);
+  const canvas = page.getByTestId('atlas-canvas');
+  await expect(page.getByTestId('atlas')).toHaveAttribute('data-atlas-state', 'webgl');
+  await expect(canvas).toHaveAttribute('data-animating', 'true');
+  await page.getByTestId('atlas-beacon-mohe').click();
+  const dialog = page.getByTestId('destination-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(canvas, 'atlas shader must stop behind the top-layer modal').toHaveAttribute('data-animating', 'false');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(canvas, 'atlas shader should resume after the modal closes').toHaveAttribute('data-animating', 'true');
+  await expectCleanWithReport(testInfo, diag);
 });

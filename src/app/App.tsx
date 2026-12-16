@@ -172,7 +172,15 @@ export function App() {
   }, [toast]);
 
   useEffect(() => {
+    let idleHandle: number | null = null;
+    let timer: number | null = null;
+    let cancelled = false;
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
     const prefetch = () => {
+      if (cancelled) return;
       void Promise.all([
         import('../features/compare/DuelSection'),
         import('../features/trip/TripSection'),
@@ -180,16 +188,24 @@ export function App() {
         import('../components/SourcesDialog'),
       ]);
     };
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
+    const schedulePrefetch = () => {
+      if (cancelled) return;
+      if (typeof idleWindow.requestIdleCallback === 'function') {
+        idleHandle = idleWindow.requestIdleCallback(prefetch, { timeout: 2500 });
+      } else {
+        timer = window.setTimeout(prefetch, 1400);
+      }
     };
-    if (typeof idleWindow.requestIdleCallback === 'function') {
-      const handle = idleWindow.requestIdleCallback(prefetch, { timeout: 2500 });
-      return () => idleWindow.cancelIdleCallback?.(handle);
-    }
-    const timer = window.setTimeout(prefetch, 1400);
-    return () => window.clearTimeout(timer);
+    // Wait until the browser has finished its first-load work before warming
+    // interactive overlays; on-demand import() still covers immediate clicks.
+    if (document.readyState === 'complete') schedulePrefetch();
+    else window.addEventListener('load', schedulePrefetch, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedulePrefetch);
+      if (idleHandle !== null) idleWindow.cancelIdleCallback?.(idleHandle);
+      if (timer !== null) window.clearTimeout(timer);
+    };
   }, []);
 
   const openPlace = useCallback(
@@ -327,6 +343,7 @@ export function App() {
         <AtlasExperience
           destinations={DESTINATIONS}
           activeMood={mood}
+          occluded={placeId !== null || sourcesOpen}
           onMoodChange={setMood}
           onOpenDestination={openPlace}
         />

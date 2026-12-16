@@ -27,6 +27,8 @@ export interface AtlasExperienceProps {
   activeMood: MoodId | null;
   onMoodChange: (mood: MoodId | null) => void;
   onOpenDestination: (id: string) => void;
+  /** True while a native modal dialog covers the first screen. */
+  occluded?: boolean;
 }
 
 /** Spin duration shared by the dial CSS animation and the commit timer (ms). */
@@ -48,7 +50,7 @@ type DialAngle = { from: number; to: number };
  * IsothermField; React state only changes on discrete UI events (mood, hover,
  * focus, random spin start/end), never inside requestAnimationFrame.
  */
-export function AtlasExperience({ destinations, activeMood, onMoodChange, onOpenDestination }: AtlasExperienceProps): JSX.Element {
+export function AtlasExperience({ destinations, activeMood, onMoodChange, onOpenDestination, occluded = false }: AtlasExperienceProps): JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
   const mastheadRef = useRef<HTMLDivElement>(null);
   const consoleRef = useRef<HTMLDivElement>(null);
@@ -169,6 +171,11 @@ export function AtlasExperience({ destinations, activeMood, onMoodChange, onOpen
     engine.resize(layout.width, layout.height, layout.dpr);
     engine.setMask(createAtlasMask(layout));
   }, [layout, useFallback]);
+
+  /* Dialog backdrops hide the shader, so do not keep drawing it behind the top layer. */
+  useEffect(() => {
+    engineRef.current?.setOccluded(occluded);
+  }, [occluded, useFallback]);
 
   /* Mood changes are interpolated in the render loop; reduced-motion snaps one static frame. */
   useEffect(() => {
