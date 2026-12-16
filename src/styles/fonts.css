@@ -1,0 +1,23 @@
+/*
+ * ISOTHERM local typography. Both WOFF2 files are character subsets generated
+ * from the OFL-licensed Noto families for this site's copy (including the
+ * canvas poster): one variable sans face for UI and one display serif at 900.
+ * Keeping them local preserves the visual identity without third-party font
+ * requests or dozens of unicode-range slices. Regenerate with
+ * scripts/fonts/build-font-subsets.py when user-visible copy changes.
+ */
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/noto-sans-sc-wght-subset.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url('../assets/fonts/noto-serif-sc-900-subset.woff2') format('woff2');
+}

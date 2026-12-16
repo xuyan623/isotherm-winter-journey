@@ -17,8 +17,6 @@
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/noto-sans-sc": "^5.3.2",
-    "@fontsource/noto-serif-sc": "^5.3.2",
     "d3-geo": "^3.1.2",
     "motion": "^15.0.2",
     "ogl": "^1.0.11",
