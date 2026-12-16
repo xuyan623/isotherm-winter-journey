@@ -240,8 +240,8 @@
 
 ## 7. 2026-12-16 性能优化与切片交互修复复测（Lead）
 
-- **最终构建指纹**：入口 JS `assets/index-Mu3jVHnw.js`（raw 486,217B / gzip level 9 159,572B）+ CSS `assets/index-BVYNTTkQ.css`（raw 49,681B / gzip 10,975B）；懒加载对决 `DuelSection-BYiUuiVR.js`，字体为 `noto-sans-sc-wght-subset-CzKgEjcd.woff2` 与 `noto-serif-sc-900-subset-D28WTiia.woff2`。
-- **最终判定**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142** 通过（移除 2 条已删除点击关闭常量的旧单测，补 1 条非 DOM 键盘目标单测）；`npx playwright test` **47 passed / 0 failed（3.2m，EXIT=0）**，最终日志 [qa-perf-run-final.log](../artifacts/screenshots/qa-perf-run-final.log)。性能门槛与新交互回归全部通过。
+- **最终构建指纹（含 7.3 字体裁切修复）**：入口 JS `assets/index-B72CdNNM.js`（raw 486,217B / gzip level 9 159,578B）+ CSS `assets/index-zvVXzqGb.css`（raw 49,826B / gzip 11,038B）；懒加载对决 `DuelSection-BYiUuiVR.js`，字体为 `noto-sans-sc-wght-subset-CzKgEjcd.woff2` 与 `noto-serif-sc-900-subset-D28WTiia.woff2`（与裁切修复前字节一致）。
+- **最终判定**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142** 通过（移除 2 条已删除点击关闭常量的旧单测，补 1 条非 DOM 键盘目标单测）；`npx playwright test` **48 passed / 0 failed（3.3m，EXIT=0）**，最终日志 [qa-perf-run-final.log](../artifacts/screenshots/qa-perf-run-final.log)。性能门槛（6/6 连续复跑）、标题字形几何与全部既有交互/导出/无障碍回归均通过。
 
 ### 7.1 缺陷根因与修复证据
 
@@ -251,9 +251,17 @@
 
 ### 7.2 性能优化项与门槛
 
-- **本地字体子集**：移除 `@fontsource/*` 依赖与全量字体 CSS，新增 [fonts.css](../src/styles/fonts.css)、两份 OFL 许可字体与可重复生成的 [build-font-subsets.py](../scripts/fonts/build-font-subsets.py)（固定上游 URL、SHA-256 校验；重跑生成两个文件字节一致）。旧构建 `dist/assets` 12,636,980B（含 196 WOFF2 + 98 WOFF）降至 **1,292,365B / 12 文件**（2 个 WOFF2 共 590,208B）；主 CSS raw 277,293→49,681B，gzip 107,776→10,975B；首屏字体请求 34→2，字体 wire 1,661,544→590,808B。
-- **首屏外延迟加载**：对决照片由 `IntersectionObserver`（rootMargin 提前 400px）在接近视口时才挂载，长卷图片改 `loading=lazy`/`fetchPriority=low`，空闲预取延后到 `window.load` 后。桌面冷首屏由 51 项 / 2,553,214B 降至 **17 项 / 约 915.6KB wire，含文档 916,660B**；图片+favicon 7 项 574,132B→5 项 104,151B，不再在首屏请求两张 1920 AVIF（469,981B）。
+- **本地字体子集**：移除 `@fontsource/*` 依赖与全量字体 CSS，新增 [fonts.css](../src/styles/fonts.css)、两份 OFL 许可字体与可重复生成的 [build-font-subsets.py](../scripts/fonts/build-font-subsets.py)（固定上游 URL、SHA-256 校验；重跑生成两个文件字节一致）。旧构建 `dist/assets` 12,636,980B（含 196 WOFF2 + 98 WOFF）降至 **1,292,510B / 12 文件**（2 个 WOFF2 共 590,208B）；主 CSS raw 277,293→49,826B，gzip 107,776→11,038B；首屏字体请求 34→2，字体 wire 1,661,544→590,808B。
+- **首屏外延迟加载**：对决照片由 `IntersectionObserver`（rootMargin 提前 400px）在接近视口时才挂载，长卷图片改 `loading=lazy`/`fetchPriority=low`，空闲预取延后到 `window.load` 后。桌面冷首屏由 51 项 / 2,553,214B 降至 **17 项 / 915,709B wire，含文档 916,726B**；图片+favicon 7 项 574,132B→5 项 104,151B，不再在首屏请求两张 1920 AVIF（469,981B）。
 - **模态遮挡暂停 GPU**：`IsothermField.setOccluded` 与 `AtlasExperience.occluded` 联动 `App` 的 `placeId/sourcesOpen`；打开切片/来源后底层 WebGL rAF 取消，关闭后恢复，离屏/隐藏/减弱动态原逻辑不变。最终运行时实测 6s 切片空闲窗口内 atlas `tick` 0 次，仅 AmbientCanvas 1,079 次绘制，帧 p95 5.7ms、>25ms 帧 0、长任务 0（旧构建两循环各 289 次、各约 48fps、p95 32.8ms、62 帧 >25ms）。
-- **收紧的门槛** `tests/e2e/performance.spec.ts`：JS+CSS gzip ≤200KiB（实际 170,547B / 166.5KiB）；字体 ≤2 个且 ≤640KiB（实际 2 个 / 590,808B）；首屏无 1280/1920 图片（实际仅 4 张 640 AVIF + favicon）；总 wire（资源+文档）≤1MiB（实际 916,660B）。在最终构建上 `--repeat-each=3` 得到 **6 passed（17.9s，EXIT=0）**，三个独立新上下文的预算门槛均通过。最后的确定性视口挂载防止了原生懒加载在布局暂态时偶发提前拉取 1920 对决图。
+- **收紧的门槛** `tests/e2e/performance.spec.ts`：JS+CSS gzip ≤200KiB（实际 170,616B / 166.6KiB）；字体 ≤2 个且 ≤640KiB（实际 2 个 / 590,808B）；首屏无 1280/1920 图片（实际仅 4 张 640 AVIF + favicon）；总 wire（资源+文档）≤1MiB（实际 916,726B）。在最终构建上 `--repeat-each=3` 得到 **6 passed（18.7s，EXIT=0）**，三个独立新上下文的预算门槛均通过。确定性视口挂载防止了原生懒加载在布局暂态时偶发提前拉取 1920 对决图。
 - **优化前后性能**（Playwright + Chrome 158 headless，AMD Radeon 610M D3D11，桌面 1440×900 / Pixel 7，CDP 冷热缓存与限速；非真机实地数据）：桌面冷 FCP=LCP 中位 1,620→1,576ms，热重载 216→144ms；移动热重载 168–252→108–132ms；移动 Fast 4G-like+4× CPU 冷 FCP 中位 2,524→2,352ms，FCP 后阻塞约 1.2s→0.22s，总 blocking 约 2.6–2.7s→1.52s；Lighthouse-like 弱网+4× CPU 冷 FCP 中位约 3,882→3,228ms，总 blocking 约 1.8→1.32s。最终桌面冷/热与移动冷 CLS 为 0；限速冷启动 CLS 0–0.00378。
 - **保留的限制与未采用实验**：冷启动首屏主线程仍有约 0.75s 的 React 首树/首帧初始化任务，桌面本地冷 FCP 只小幅改善；曾试验将布局测量改到绘制后（FCP 仍约 1,560ms，无收益）以及把 WebGL 构造延后到首帧后（FCP 可提前到约 1.0s，但新增约 1.1s 后续长任务、总 blocking 上升），两者均已回退。低端实体手机 GPU、Firefox/Safari 与实地中国网络仍未实测；既有功能限制同第 5 节。
+
+### 7.3 首页渐变标题裁切修复（用户实测反馈）
+
+- **现象**：用户反馈首页大字「等温线」后两个字被切割。真实 Edge 截图与 1707×950 DPR1.5 复现显示，「温」「线」下缘部分笔画缺失；两者用 `background-clip: text` 与透明文字填色，背景渐变仅绘制在元素的 padding box 内。CSS 为紧凑大字设置 `line-height:0.88`、`letter-spacing:-0.038em`，字形墨迹下缘/右缘超出 span 盒后被裁掉。基线构建同样存在（如 320×720 时底缘墨迹比绘制盒低约 5.66px），不是子集缺字或字体未加载；两字体 `document.fonts` 均为 loaded 且覆盖所需字符。
+- **修复**：仅对 `.titleWarm, .titleLine` 增加 `padding-bottom:0.14em`、`padding-right:0.06em` 与等量负 `margin-bottom/margin-right`，既扩展渐变绘制区域又保持原有三字间距、标题行盒高度和下方标语位置；同时按新绘制高度等比换算两段渐变停靠点（0.88/1.02）以保留原色阶。普通纸白前景色「等」不变。
+- **回归验证**：新增 [typography.spec.ts](../tests/e2e/typography.spec.ts) 的 `[A16-title-ink]`，在全新上下文中覆盖 320×720、390×844、768×1024、1024×768、1215×760、1440×900、1707×950、1920×1080、2560×1440 九个视口，用 Canvas `measureText` 的实际墨迹升降部与左右边界对比渲染后的 span 渐变绘制盒，并确认页面无横向溢出。修复前该用例在 320px 处失败（底缘超出约 5.66px）；修复后通过。人工复核 1707×950 DPR1.5 截图确认后两字笔画完整、与「等」及标语对齐正常。全量 48 项 E2E 包含该新用例、既有移动视觉、减弱动态、无障碍、登机牌 Canvas 海报导出与重试等，全部通过。裁切前后证据：[用户反馈裁片](../artifacts/screenshots/font-clip-before-user-edge.png)、[修复后 1707px 标题裁片](../artifacts/screenshots/font-clip-after-1707-title.png)。
+
+> 注：字体文件校验不变；相对 7.2 的中间构建，标题裁切修复只使主 CSS 从 49,681B 增至 49,826B（raw），首屏 CSS 传输与总传输仍远低于预算。
