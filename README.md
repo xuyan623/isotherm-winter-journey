@@ -178,6 +178,8 @@ python scripts/fonts/build-font-subsets.py
 - **最终构建质量门槛（2026-12-16）**：入口 `assets/index-ChHdnqTB.js` + `assets/index-BrcCQrzV.css`（raw 485,713B / 47,995B；gzip 159,425B / 10,801B，合计 **170,226B / 166.2KiB ≤200KiB**）；`npx tsc --noEmit` 0 错、`npm run lint` 0 错、`npm test` **142/142**；`npx playwright test` **51/51 通过**（3.3 分钟，EXIT=0，含 axe、键盘、减弱动态、响应式、字体裁切、海报导出、故障韧性及新增设计回归）；性能/模态暂停门槛 `--repeat-each=3` **6/6**。
 - **资源预算仍有余量**：首屏 17 项资源 / 含文档 **914,796B** wire（字体 2 个 590,808B、图片+favicon 5 项 103,970B、CSS 5 块 29,714B、JS 5 块 189,289B），JS+CSS gzip 166.2KiB。改版截图（真实 Chrome，1440×900 与 390×844）：改版前 `artifacts/design-review/`、改版后 `artifacts/design-review-after/`；官方视觉测试截图仍更新在 `artifacts/screenshots/`。
 
+**上线复验（2026-12-16 13:42 CST）**：`e9a51a1..f83dc7b` 的 8 个设计提交推送后帽子云自动重建；公网入口已切至 `index-ChHdnqTB.js` / `index-BrcCQrzV.css`，12 个 `dist/assets` 与本地最终构建逐字节一致。全新浏览器上下文实测桌面 1440×900 与触控手机 390×844：根令牌/标题/对决/section/两层 scrim/纯色手柄/双极条/登机牌背景与纸票/哑光按钮/淡彩印章/favicon 均符合新体系；寻冬 WebGL 与 14 个标签保持可读（避寒筛选后仍不透明），从坐标打开漠河切片并 Esc 关闭正常；两类字体 loaded，所有资源由 `isotherm1215-10l3s4cb.maozi.io` 提供；桌面寻冬/对决/登机牌与手机三态 console/page/network 错误均为 0。公网截图见 `artifacts/screenshots/live-redesign-*.png`。
+
 已知限制：自动化仍为 Windows 系统 Chrome；Firefox/Safari 与低端实体手机帧率未实测。
 
 ### 历史交付实测记录（2026-12-15）

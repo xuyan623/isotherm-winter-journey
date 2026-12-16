@@ -290,3 +290,10 @@
 - **渲染对比度**：`duel-contrast.mjs` 先实测去掉彩雾后的亮海景：右侧大号温度最低 2.73:1、小号黄铜极性标仅 1.43:1，不满足门槛；据此加深底部中性渐隐，再测最低值：桌面大字左 13.38:1 / 右 10.31:1，小标左 7.04:1 / 右 5.39:1；手机大字左 15.28:1 / 右 13.47:1，小标左 7.92:1 / 右 7.39:1。静态令牌：墨字/黄铜 9.74、墨字/陶红 5.59、纸白/墨底 16.41、冷蓝/墨底 9.00、黄铜/墨底 9.74。
 - **最终构建指纹**：CSS `assets/index-BrcCQrzV.css`（raw 47,995B / gzip 10,801B）；JS `assets/index-ChHdnqTB.js`（raw 485,713B / gzip 159,425B）；首屏 JS+CSS gzip **170,226B / 166.2KiB ≤200KiB**；资源+文档 wire **914,796B**（17 项，字体 2 个 590,808B、图片 5 项 103,970B），`artifacts/screenshots/performance-budget.json`。
 - **最终构建判定（本地）**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142**；`npx playwright test` **51 passed / 0 failed（3.3m，EXIT=0）**，日志 [qa-redesign-run-final.log](../artifacts/screenshots/qa-redesign-run-final.log)；`tests/e2e/performance.spec.ts --repeat-each=3` **6/6 passed（18.1s，EXIT=0）**。覆盖 axe 四态、键盘/焦点、减弱动态、390/768 响应式、字体九视口几何、切片刻画、对决/长卷/登机牌全流程、PNG 导出与失败重试、无 WebGL/断图/存储/剪贴板/畸形 URL。改版前后桌面/手机真实截图分别见 `artifacts/design-review/` 与 `artifacts/design-review-after/`。
+
+### 8.4 上线复验（2026-12-16 13:42 CST）
+
+- 8 个提交（`f16ab3c` 令牌、`8ad5d4b` 寻冬、`feb1c86` 海报、`0c204e4` 登机牌、`1f8259f` 对决、`685a9e2` favicon、`d6099ed` 设计回归、`f83dc7b` 本地文档）推送 `e9a51a1..f83dc7b main -> main`，`PUSH_EXIT=0`；本地 HEAD、GitHub `origin/main` 均为 `f83dc7b8e72402bbd959c064aa3941beee190a82`，工作区干净。
+- 帽子云自动重建完成后公网返回 HTTP 200，入口为 `index-ChHdnqTB.js` + `index-BrcCQrzV.css`，线上 `/favicon.svg` 已是纯色新版；逐一 SHA-256 核对线上 12 个 `dist/assets` 与本地最终构建，**12 matched / 0 mismatched**。
+- 用隔离页面的全新 Chrome 上下文对公网复验（避免把主动跳转取消的上一页懒加载误记为站点错误）：桌面 1440×900 的寻冬至钻石；根 token `--cold #8ebbd3 / --warm #d8b875 / --ember #d96f4e / --focus #e5c98d`，两种字体 `loaded`，WebGL 开启、14 个坐标 `opacity:1/filter:none`，点击避寒后未命中项保持不透明且原生 disabled；点漠河坐标打开切片、Esc 关闭正常。对决 section 纯墨渐变、2 层 scrim 无 radial/彩雾、异常光弧/beam/spectrumGlow 数量 0、手柄纯 `#0a1f29`、`::before` content `none`、双极条只出现冷蓝/黄铜。登机牌为单团黄铜柔光+墨底、象牙纸、纯色黄铜按钮、淡彩 `color(srgb …)` 印章、新温区带。favicon 200、无 gradient/defs/url。桌面三个区域 console/pageerror/requestfailed/≥400 响应全为 0。
+- 手机 390×844 触控上下文分别复验寻冬/对决/登机牌：无横向溢出、字体与图标加载、三页诊断全 0；公网真实截图保存在 `artifacts/screenshots/live-redesign-{atlas,duel,trip}-{desktop,mobile}.png`。
