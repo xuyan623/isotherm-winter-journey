@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BACKDROP_CLICK_TOLERANCE,
   SWIPE_MAX_DURATION,
   SWIPE_MIN_DISTANCE,
   TENDENCY_ITEMS,
   TRANSPORT_ICON,
   TRIP_FULL_HINT,
   formatDestinationCounter,
-  isDismissBlocked,
   isEditableTarget,
   momentIndex,
   neighborDestinationId,
@@ -173,14 +171,7 @@ describe('destination interaction vocabulary', () => {
     expect(TENDENCY_ITEMS.map((item) => item.key)).toEqual(['crowd', 'calm', 'photo', 'food']);
   });
 
-  it('keeps backdrop clicks tolerant of only tiny pointer jitter', () => {
-    expect(BACKDROP_CLICK_TOLERANCE).toBeGreaterThan(0);
-    expect(BACKDROP_CLICK_TOLERANCE).toBeLessThan(SWIPE_MIN_DISTANCE);
-  });
-
-  it('reports false for non-DOM targets without touching browser globals', () => {
+  it('ignores non-DOM keyboard targets without touching browser globals', () => {
     expect(isEditableTarget(null)).toBe(false);
-    expect(isDismissBlocked(null)).toBe(false);
   });
 });
-

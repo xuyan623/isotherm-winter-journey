@@ -9,7 +9,6 @@ export const TRIP_FULL_HINT = '登机牌最多 4 站，先取下一枚印章再�
 export const SWIPE_MIN_DISTANCE = 48;
 export const SWIPE_DIRECTION_RATIO = 1.35;
 export const SWIPE_MAX_DURATION = 800;
-export const BACKDROP_CLICK_TOLERANCE = 10;
 
 export const TRANSPORT_ICON: Record<TransportMode, IconName> = {
   flight: 'plane',
@@ -95,12 +94,6 @@ export function isEditableTarget(target: EventTarget | null): boolean {
   return Boolean(target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""], [role="textbox"], [role="searchbox"]'));
 }
 
-/** Clicks on controls and floating surfaces must never dismiss the pod. */
-export function isDismissBlocked(target: EventTarget | null): boolean {
-  if (!target || typeof Element === 'undefined' || !(target instanceof Element)) return false;
-  return Boolean(target.closest('button, a, input, select, textarea, [data-no-dismiss="true"]'));
-}
-
 /** Label + visible glyph pairs for the four editorial tendency instruments. */
 export const TENDENCY_ITEMS = [
   { key: 'crowd', label: '人气' },
@@ -108,4 +101,3 @@ export const TENDENCY_ITEMS = [
   { key: 'photo', label: '出片' },
   { key: 'food', label: '逛吃' },
 ] as const;
-

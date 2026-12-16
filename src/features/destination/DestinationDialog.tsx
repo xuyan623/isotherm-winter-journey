@@ -4,7 +4,6 @@ import {
   useRef,
   useState,
   type JSX,
-  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
   type SyntheticEvent,
@@ -18,12 +17,10 @@ import { getPhoto } from '../../lib/media';
 import type { Destination, MediaEntry, MomentKey } from '../../types/domain';
 import { AmbientCanvas } from './AmbientCanvas';
 import {
-  BACKDROP_CLICK_TOLERANCE,
   TENDENCY_ITEMS,
   TRANSPORT_ICON,
   TRIP_FULL_HINT,
   formatDestinationCounter,
-  isDismissBlocked,
   isEditableTarget,
   momentIndex,
   neighborDestinationId,
@@ -55,7 +52,6 @@ interface ClimateSceneProps {
   media: Record<string, MediaEntry>;
   tripIds: string[];
   titleId: string;
-  suppressClickUntilRef: { current: number };
   onToggleTrip: (id: string) => void;
   onOpenDuel: (id: string) => void;
 }
@@ -191,8 +187,6 @@ function DialogSurface({
 }: DialogSurfaceProps): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const pressRef = useRef<{ x: number; y: number; backdrop: boolean } | null>(null);
-  const suppressClickUntilRef = useRef(0);
   const titleId = `destination-title-${destination.id}`;
   const counter = formatDestinationCounter(Math.max(0, index), total);
   const hasNeighbors = total > 1;
@@ -237,28 +231,6 @@ function DialogSurface({
     onClose();
   };
 
-  const handleDialogPointerDown = (event: ReactPointerEvent<HTMLDialogElement>) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) {
-      pressRef.current = null;
-      return;
-    }
-    pressRef.current = {
-      x: event.clientX,
-      y: event.clientY,
-      backdrop: event.target === event.currentTarget || !isDismissBlocked(event.target),
-    };
-  };
-
-  const handleDialogClick = (event: ReactMouseEvent<HTMLDialogElement>) => {
-    const press = pressRef.current;
-    pressRef.current = null;
-    if (!press || !press.backdrop) return;
-    if (performance.now() < suppressClickUntilRef.current) return;
-    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > BACKDROP_CLICK_TOLERANCE) return;
-    if (isDismissBlocked(event.target)) return;
-    onClose();
-  };
-
   const goPrevious = () => {
     const previousId = neighborDestinationId(destinations, destination.id, -1);
     if (previousId && previousId !== destination.id) onSelectDestination(previousId);
@@ -269,6 +241,9 @@ function DialogSurface({
     if (nextId && nextId !== destination.id) onSelectDestination(nextId);
   };
 
+  // The climate pod is a full-bleed editorial canvas, not a click-outside menu.
+  // Noninteractive content never dismisses it; close only through the explicit
+  // close button, Escape, or a caller-driven action such as opening a duel.
   return (
     <dialog
       ref={dialogRef}
@@ -278,18 +253,16 @@ function DialogSurface({
       data-testid="destination-dialog"
       data-destination-id={destination.id}
       onCancel={handleCancel}
-      onPointerDown={handleDialogPointerDown}
-      onClick={handleDialogClick}
     >
       <div className={styles.pod}>
         <header className={styles.topbar}>
-          <div className={styles.brand} data-no-dismiss="true">
+          <div className={styles.brand}>
             <IsothermMark />
             <span className={styles.brandLatin}>ISOTHERM</span>
             <span className={styles.brandRule} aria-hidden="true" />
             <span className={styles.brandCn}>冬境切片</span>
           </div>
-          <nav className={styles.nav} aria-label="冬境导航" data-no-dismiss="true">
+          <nav className={styles.nav} aria-label="冬境导航">
             <span className={styles.counter} data-testid="destination-counter" aria-label={`第 ${Math.max(0, index) + 1} 处，共 ${total} 处`}>
               <span className={styles.counterCurrent}>{counter.current}</span>
               <span className={styles.counterSep} aria-hidden="true">/</span>
@@ -336,7 +309,6 @@ function DialogSurface({
           media={media}
           tripIds={tripIds}
           titleId={titleId}
-          suppressClickUntilRef={suppressClickUntilRef}
           onToggleTrip={onToggleTrip}
           onOpenDuel={onOpenDuel}
         />
@@ -352,7 +324,6 @@ function ClimateScene({
   media,
   tripIds,
   titleId,
-  suppressClickUntilRef,
   onToggleTrip,
   onOpenDuel,
 }: ClimateSceneProps): JSX.Element {
@@ -437,7 +408,6 @@ function ClimateScene({
       durationMs: performance.now() - start.at,
     });
     if (!direction) return;
-    suppressClickUntilRef.current = performance.now() + 400;
     setActiveMoment((current) => stepMoment(current, direction === 'next' ? 1 : -1));
   };
 
@@ -449,7 +419,6 @@ function ClimateScene({
     <>
       <div
         className={styles.stage}
-        data-pod-backdrop="true"
         data-testid="destination-backdrop"
         data-moment={activeMoment}
       >
@@ -535,7 +504,7 @@ function ClimateScene({
               </div>
             </section>
 
-            <aside className={styles.rail} aria-label="行前读数" data-no-dismiss="true">
+            <aside className={styles.rail} aria-label="行前读数">
               <div className={styles.moments} role="group" aria-label="选择时刻">
                 {MOMENTS.map((moment) => {
                   const isActive = moment.key === activeMoment;
@@ -649,7 +618,7 @@ function ClimateScene({
         </div>
       </div>
 
-      <footer className={styles.dock} data-no-dismiss="true">
+      <footer className={styles.dock}>
         <div
           className={joinClassNames(styles.hintRegion, showFullHint && styles.hintRegionOn)}
           role="status"
