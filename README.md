@@ -36,7 +36,7 @@ npm run preview    # 预览生产构建 http://127.0.0.1:4173
 | d3-geo | 坐标投影与写意轮廓 | 轮廓数据预简化入仓，运行时不请求地图瓦片或外网 |
 | 原生 Canvas 2D | 切片氛围粒子、登机牌导出 | 不依赖 DOM 截图库，也不发第三方图片请求 |
 | 原生 CSS 过渡/关键帧 + Web Animations | 章节展开、印章、拨盘与票根等编排 | 不额外引入动画运行时；首屏 JS 保持轻量，`prefers-reduced-motion` 下退化 |
-| Fontsource：Noto Serif SC（900 展示体）/ Noto Sans SC 可变体 | 本地中文字体 | SIL OFL 1.1；展示体只取 1 个字重以控制首屏 CSS；无需运行时访问字体 CDN |
+| Noto Serif SC（900 展示体）/ Noto Sans SC 可变字重 + FontTools 子集脚本 | 本地中文字体 | SIL OFL 1.1；由官方/ Fontsource 上游生成 2 个 WOFF2 子集（共约 590KB），只含站内文案与海报用字；`scripts/fonts/build-font-subsets.py` 可按当前源码重建，无需运行时访问字体 CDN |
 | Sharp + Node 脚本 | 摄影资产管线 | 下载原图、生成响应式 AVIF/WebP、LQIP、主色与许可清单 |
 | Vitest / Playwright / axe-core | 单测、真浏览器 E2E、无障碍扫描 | 验收见下文 |
 
@@ -75,6 +75,7 @@ node scripts/assets/process-media.mjs --region south
 ```text
 src/
   app/          应用壳、全局状态、URL 与深链同步
+  assets/fonts/ 本地字体子集（OFL 许可文本同目录）
   components/   图标、印章、响应式照片、页头页脚、来源弹层、Toast
   data/         内容事实源、词表、生成的媒体清单
   features/
@@ -87,6 +88,7 @@ src/
   styles/       设计令牌与全局基础样式
 scripts/
   assets/       摄影资产管线
+  fonts/        站内用字字体子集生成（Python + fontTools + brotli）
   maps/         写意轮廓数据生成（若使用）
 assets-src/     照片计划（来源元数据）
 docs/           内容来源、影像署名、QA 报告
@@ -105,9 +107,56 @@ npx playwright test        # 使用本机 Chrome（playwright.config.ts 中 chan
 
 首次跑 E2E 前需确认 `http://127.0.0.1:4173` 上正在运行或由 Playwright 自动启动 `npm run preview`。视觉截图与 QA 结论记录在 `docs/qa-report.md` 与 `artifacts/screenshots/`。
 
+字体子集随源码提交，日常构建不需要 Python。若新增或修改了会显示在页面/海报上的文案，可按需重建子集（缺失的新字会先回退系统字体，但字形会与 Noto 略有差异）：
+
+```bash
+python -m pip install fonttools brotli
+python scripts/fonts/build-font-subsets.py
+```
+
+脚本把官方 Noto Sans SC 可变字体与 Fontsource 打包的 Noto Serif SC 900 源文件下载到 `.cache/font-work/`（不提交），按 `index.html` 与 `src/` 中所有文本重新生成两个 WOFF2 并核对固定校验。
+
 > 公开 Git 仓库只收录可复现的源码、测试、文档与站点媒体；`artifacts/` 中的截图、下载海报和 QA 日志体积较大，保留在本地交付工作区，不随仓库提交。源码独有的资源都会随仓库发布。
 
-### 本机实测记录（2026-12-15）
+### 本机实测记录（2026-12-16 · 性能优化与切片交互修复）
+
+#### 最终构建与优化结果
+
+- **构建指纹**：入口 `assets/index-Mu3jVHnw.js` + `assets/index-BVYNTTkQ.css`；字体 `noto-sans-sc-wght-subset-CzKgEjcd.woff2`（可变 100–900）、`noto-serif-sc-900-subset-D28WTiia.woff2`；懒加载对决/行程/切片/来源块均独立拆分。
+- **资产规模**：`dist/assets` 由旧的 12,636,980B（5 JS、5 CSS、196 WOFF2 + 98 WOFF，大量无用的 WOFF 也被复制）降到 **1,292,365B**（5 JS、5 CSS、2 WOFF2，共 12 个文件），其中字体原始字节 **590,208B**；含全部公共摄影素材的完整 `dist/` 由 51.52MB / 548 文件降到 40.17MB / 256 文件。首屏 JS+CSS 的 gzip 由约 267KB 降到 **170,547B（166.5KiB）**，预算收紧为 200KiB。
+- **字体策略**：不再引入 Fontsource 的全量 `@font-face` CSS（旧主 CSS 约 82% 是字体声明），改为 `src/styles/fonts.css` 中两个本地 `@font-face`。可变无衬线保留 100–900 全字重，展示衬线保持 900；子集覆盖当前 UI 与 Canvas 海报全部文案（1,279 个请求字符，无衬线覆盖全部；衬线缺的 ℃/箭头/数学符号等由同一无衬线回退）。新文案可按上文脚本重建；`@fontsource/*` 依赖已从 `package.json`/锁文件移除。
+- **首屏外媒体**：`DuelSection` 通过 `IntersectionObserver`（提前 400px）在接近视口时才挂载两张对决照片，避免原生懒加载在布局暂态时提前请求；长卷图片同样设为 `loading=lazy`、`fetchPriority=low`，对决照片挂载后也保持低优先级懒加载。切片/来源浮层的空闲预取改为在 `window.load` 之后调度，立即点击仍可按需加载。
+- **运行时**：`App` 把 `placeId !== null || sourcesOpen` 通过 `AtlasExperience.occluded` 传给 `IsothermField`。打开全屏切片或来源时，底层 WebGL 的 rAF 取消且不发绘制；关闭后恢复，既有滚轮离屏、标签页隐藏和减弱动态逻辑不变。
+- **切片交互缺陷**：旧逻辑把「点击目标没有 `data-no-dismiss` 且不是控件」当成点在遮罩上，而全屏 pod 从未给左侧主视觉或留白加该标记，所以照片、标题、说明、经纬度、印章、标签及栏缝都会触发 `onClose()`。现已彻底移除该点击判定、容差常量和 `data-no-dismiss` 白名单，全屏切片只由显式关闭按钮、Esc 或「去对决」等调用方动作离开；主视觉横向滑动仍切晨/昼/夜，纵向拖动不切幕。
+
+#### 优化前后测量
+
+测量环境：Windows、系统 Chrome 158（headless，硬件 GPU ANGLE AMD Radeon 610M D3D11）、本地生产预览；同一套 Playwright + CDP 脚本先测 `7fc202b` 基线再测最终构建。桌面 1440×900 DPR1，移动 Pixel 7 412×915 DPR2.625；冷缓存为全新上下文，热缓存为同上下文重载。限速为 CDP 网络模拟 + CPU 倍率，不是实地运营商或真机数据。
+
+| 指标 | 优化前 | 最终构建 |
+|---|---:|---:|
+| `dist/assets`（不含 `public/media` 副本） | 12,636,980B | **1,292,365B** |
+| 首屏冷启动请求数 / ResourceTiming wire（桌面） | 51 项 / 2,553,214B | **17 项 / 约 915.6KB**；含文档的总 wire 约 **916.7KB** |
+| 首屏字体请求 | 34 项 / 1,661,544B | **2 项 / 590,808B** |
+| 首屏 CSS wire（5 个块） | 127,858B | **30,913B** |
+| 首屏图片 + favicon wire | 7 项 / 574,132B（含首屏外 2 张 1920 对决图 469,981B） | **5 项 / 104,151B**（4 张长卷 640 AVIF + favicon；无 1280/1920 图） |
+| 桌面冷启动 FCP = LCP（3 次中位） | 1,620ms | **1,576ms** |
+| 桌面热重载 FCP = LCP（中位） | 216ms | **144ms** |
+| 移动冷启动 FCP = LCP（3 次范围） | 1,416–1,480ms | **1,324–1,416ms**（中位 1,396ms） |
+| 移动热重载 FCP = LCP（范围） | 168–252ms | **108–132ms** |
+| 移动 Fast 4G-like（9/1.5Mbps、40ms RTT）+ 4× CPU 冷启动 FCP = LCP | 中位 2,524ms | **中位 2,352ms** |
+| 同上：FCP 后阻塞 / 总 blocking | 约 1.2s / 约 2.6–2.7s | **约 0.22s / 约 1.52s** |
+| 移动 Lighthouse-like（1.6/0.75Mbps、150ms RTT）+ 4× CPU 冷启动 FCP = LCP | 约 3,882ms | **3,228ms**（3,264 / 3,192ms） |
+| 同上：总 blocking | 约 1.8s | **约 1.32s** |
+| CLS | 桌面 0.00057–0.00076；移动 0.00018 | **桌面冷/热与移动冷均为 0**；限速冷启动 0–0.00378 |
+
+说明：冷启动首屏主线程仍有一次约 0.75s 的 React 首树/首帧初始化任务（3 次中位 777ms），因此桌面本地冷 FCP 仅小幅提前；本轮主要收益在网络字节、字体/CSS 体积、移动节流下的阻塞与切片打开后的帧调度。曾试过把布局测量或 WebGL 初始化延后到首帧后：FCP 可提前到约 1.0s，但产生约 1.1s 的后续阻塞任务、总 blocking 升高，未保留。
+
+**运行时帧表现**（同一 1440×900 硬件 GPU 基准，6s 窗口）：优化前打开切片时底层 `IsothermField.tick` 289 次与切片 `AmbientCanvas` 289 次同时运行，各约 48fps，帧 p95 32.8ms，62 帧间隔 >25ms；最终构建切片空闲窗口内 `tick` 0 次、仅 `AmbientCanvas` 1,079 次绘制，帧 p95 **5.7ms**、max 6.5ms、>25ms 帧 **0**、长任务 **0**。切换目的地及切换午/夜后 `tick` 仍为 0；关闭切片后 `tick` 立即恢复；合成隐藏时所有 rAF 归零。首屏等温场静止时约 58.6fps、p95 24.75ms、6s 内长任务 0。脚本已按真实事件状态输出帧间隔，不用轮询注入延迟作为交互耗时。
+
+**最终质量门槛结果**：`npx tsc --noEmit` 与 `npm run lint` 均 0 错；`npm test` **142 / 142** 通过；`npx playwright test` **47 / 47 通过**（3.2 分钟，无重试/跳过）；性能预算门槛连续 3 次独立复跑 6 / 6 通过。逐项证据与全套日志见 [`docs/qa-report.md`](docs/qa-report.md) 的 2026-12-16 追加章节。
+
+### 历史交付实测记录（2026-12-15）
 
 - **类型与静态检查**：`npx tsc --noEmit` 0 错误；`npm run lint` 0 错误、0 警告。
 - **单元测试**：`npm test` → 8 个文件、**143 / 143 通过**（数据完整性与 42 张图/来源、URL 状态、行程与海报几何、图库/对决、切片/氛围、首屏投影/避让/筛选等）。
@@ -118,14 +167,15 @@ npx playwright test        # 使用本机 Chrome（playwright.config.ts 中 chan
 
 ## 无障碍与性能约定
 
-- 全流程可用键盘操作；dialog 使用原生 `showModal()` 管理焦点与 Esc，关闭后归还焦点；打开切片或来源时暂停背景滚动。
+- 全流程可用键盘操作；dialog 使用原生 `showModal()` 管理焦点与 Esc，关闭后归还焦点；打开切片或来源时暂停背景滚动与底层等温场，关闭后恢复。全屏切片是完整叙事画布：点照片、标题、印章、标签、留白都不会关闭它，只有关闭按钮、Esc 或「去对决」等显式动作会离开；主视觉上的水平滑动仍用于切换晨/昼/夜。
 - 减弱动态偏好下，首屏只画静态帧、不启动粒子循环、随机选城不旋转、过渡退化为即时切换。
-- 图片使用 `<picture>` + AVIF/WebP `srcset`、显式宽高、懒加载；加载失败显示带说明的色块占位。正文对比度、焦点可见性与触摸目标按 WCAG AA 方向检查。
+- 图片使用 `<picture>` + AVIF/WebP `srcset`、显式宽高、懒加载；长卷与首屏外的对决大图采用低优先级懒加载，首屏不下载 1280/1920 照片。交互浮层的预取延后到 `window.load` 之后，立即点击仍由按需加载兜底。
+- 字体只用两个本地子集（可变无衬线 100–900 + 展示衬线 900），不按几十个 unicode-range 分片；粗细、字面与海报 Canvas 字体栈保持不变。`npm run build` 的 JS+CSS gzip 预算为 200KiB，`tests/e2e/performance.spec.ts` 同时锁定 ≤2 个字体文件、首屏无高清大图、总传输 ≤1MiB。
 - WebGL 失败或上下文丢失切到 CSS/SVG 回退；localStorage、剪贴板被禁用与畸形 URL 均有可用兜底。
 
 ## 许可与致谢
 
 - 代码与原创视觉：本项目。第三方包遵循各自 MIT / Apache-2.0 / ISC / OFL 许可。
-- 字体：Noto Serif SC、Noto Sans SC（Google / Adobe，SIL OFL 1.1），经 Fontsource 自托管。
+- 字体：Noto Serif SC、Noto Sans SC（Google / Adobe，SIL OFL 1.1），由 Fontsource / Google Fonts 上游子集化为站内用字并自托管；许可全文见 `src/assets/fonts/OFL-*.txt`。
 - 照片：各摄影者与许可详见应用内「影像与数据来源」及 `docs/credits-north.md`、`docs/credits-south.md`。
 - 轮廓参考数据：来源与处理见地图数据说明；仅作写意艺术示意。

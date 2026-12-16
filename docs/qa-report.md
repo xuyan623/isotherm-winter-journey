@@ -235,3 +235,25 @@
 - **通过率**：42 / 42（100%），其中桌面主流程、对决、行程与导出 21 例；axe/键盘/焦点/减弱动态/Sources 9 例；响应式 2 例；降级韧性 7 例；资源预算 1 例；视觉采集 2 例。
 - **验收 1–13**：全部通过；D1–D3 为 QA 实测发现并修复的真实无障碍缺陷，D4–D5 为 QA 审阅/探针提出并修复项，均已在最终构建回归；没有未关闭的功能缺陷。
 - **签署意见**：最终构建满足本轮验收标准，可交付；建议保留第 4 节的人工对比度复核与后续性能优化作为非阻断改进项。
+
+---
+
+## 7. 2026-12-16 性能优化与切片交互修复复测（Lead）
+
+- **最终构建指纹**：入口 JS `assets/index-Mu3jVHnw.js`（raw 486,217B / gzip level 9 159,572B）+ CSS `assets/index-BVYNTTkQ.css`（raw 49,681B / gzip 10,975B）；懒加载对决 `DuelSection-BYiUuiVR.js`，字体为 `noto-sans-sc-wght-subset-CzKgEjcd.woff2` 与 `noto-serif-sc-900-subset-D28WTiia.woff2`。
+- **最终判定**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142** 通过（移除 2 条已删除点击关闭常量的旧单测，补 1 条非 DOM 键盘目标单测）；`npx playwright test` **47 passed / 0 failed（3.2m，EXIT=0）**，最终日志 [qa-perf-run-final.log](../artifacts/screenshots/qa-perf-run-final.log)。性能门槛与新交互回归全部通过。
+
+### 7.1 缺陷根因与修复证据
+
+- **根因**：旧 `DestinationDialog` 的 `handleDialogPointerDown` 将任意 `!isDismissBlocked(target)` 的点击记为 `backdrop`，`handleDialogClick` 随后调用 `onClose()`；全屏 pod 里只有顶栏品牌/导航、右栏 `aside`、底栏标了 `data-no-dismiss`，左侧主视觉 `section.hero`、标题、说明、印章、标签、`.strip`、`.view/.grid/.pod` 留白均未标，因而都被误判为背景。基线调查在旧构建上实测 23 个非豁免位置全部关闭切片并清 `place`（桌面证据见 `.cache/agents/slice/desktop-clicks.json`），手机触控走同一 pointer 事件链，新增回归用例在旧构建上桌面与触控两条均复现失败。
+- **修复**：删除整个点击遮罩关闭机制、`isDismissBlocked`、`BACKDROP_CLICK_TOLERANCE`、`suppressClickUntilRef` 和 `data-no-dismiss` 标记；保留原生 `<dialog>`、焦点圈定、`ArrowLeft/ArrowRight`、Esc 与显式关闭按钮/上一处/下一处/加入行程/去对决；主视觉水平滑动由 `resolveSwipe` 处理，仍可切幕。全屏叙事画布不再被当作可点外部菜单。
+- **新增回归**：[destination-interaction.spec.ts](../tests/e2e/destination-interaction.spec.ts) 4 条——`[A04-pane-desktop]` 实际点击照片天空/林海、标题、清晨旁白、经纬度温区、体验签、行李签后切片、标题、时刻与 `place=mohe` 均不变；`[A04-controls]` 三时刻按钮、鼠标横滑切午后、下一处到哈尔滨、加入行程盖印/计数、关闭按钮、URL 清除 `place` 并保留 `trip`；`[A04-pane-touch]` 390×844 触控轻点照片/标题/旁白保持打开且午后按钮可用；`[A04-map-history]` 从坐标针打开后点标题与主视觉不关闭、不增减 history、保持清晨与 URL，Esc 清除 `place` 并归还焦点。`[A13-atlas-pause]` 置于性能套件，验证打开切片时 `atlas-canvas[data-animating]` 由 true 变 false、Esc 后恢复 true。
+
+### 7.2 性能优化项与门槛
+
+- **本地字体子集**：移除 `@fontsource/*` 依赖与全量字体 CSS，新增 [fonts.css](../src/styles/fonts.css)、两份 OFL 许可字体与可重复生成的 [build-font-subsets.py](../scripts/fonts/build-font-subsets.py)（固定上游 URL、SHA-256 校验；重跑生成两个文件字节一致）。旧构建 `dist/assets` 12,636,980B（含 196 WOFF2 + 98 WOFF）降至 **1,292,365B / 12 文件**（2 个 WOFF2 共 590,208B）；主 CSS raw 277,293→49,681B，gzip 107,776→10,975B；首屏字体请求 34→2，字体 wire 1,661,544→590,808B。
+- **首屏外延迟加载**：对决照片由 `IntersectionObserver`（rootMargin 提前 400px）在接近视口时才挂载，长卷图片改 `loading=lazy`/`fetchPriority=low`，空闲预取延后到 `window.load` 后。桌面冷首屏由 51 项 / 2,553,214B 降至 **17 项 / 约 915.6KB wire，含文档 916,660B**；图片+favicon 7 项 574,132B→5 项 104,151B，不再在首屏请求两张 1920 AVIF（469,981B）。
+- **模态遮挡暂停 GPU**：`IsothermField.setOccluded` 与 `AtlasExperience.occluded` 联动 `App` 的 `placeId/sourcesOpen`；打开切片/来源后底层 WebGL rAF 取消，关闭后恢复，离屏/隐藏/减弱动态原逻辑不变。最终运行时实测 6s 切片空闲窗口内 atlas `tick` 0 次，仅 AmbientCanvas 1,079 次绘制，帧 p95 5.7ms、>25ms 帧 0、长任务 0（旧构建两循环各 289 次、各约 48fps、p95 32.8ms、62 帧 >25ms）。
+- **收紧的门槛** `tests/e2e/performance.spec.ts`：JS+CSS gzip ≤200KiB（实际 170,547B / 166.5KiB）；字体 ≤2 个且 ≤640KiB（实际 2 个 / 590,808B）；首屏无 1280/1920 图片（实际仅 4 张 640 AVIF + favicon）；总 wire（资源+文档）≤1MiB（实际 916,660B）。在最终构建上 `--repeat-each=3` 得到 **6 passed（17.9s，EXIT=0）**，三个独立新上下文的预算门槛均通过。最后的确定性视口挂载防止了原生懒加载在布局暂态时偶发提前拉取 1920 对决图。
+- **优化前后性能**（Playwright + Chrome 158 headless，AMD Radeon 610M D3D11，桌面 1440×900 / Pixel 7，CDP 冷热缓存与限速；非真机实地数据）：桌面冷 FCP=LCP 中位 1,620→1,576ms，热重载 216→144ms；移动热重载 168–252→108–132ms；移动 Fast 4G-like+4× CPU 冷 FCP 中位 2,524→2,352ms，FCP 后阻塞约 1.2s→0.22s，总 blocking 约 2.6–2.7s→1.52s；Lighthouse-like 弱网+4× CPU 冷 FCP 中位约 3,882→3,228ms，总 blocking 约 1.8→1.32s。最终桌面冷/热与移动冷 CLS 为 0；限速冷启动 CLS 0–0.00378。
+- **保留的限制与未采用实验**：冷启动首屏主线程仍有约 0.75s 的 React 首树/首帧初始化任务，桌面本地冷 FCP 只小幅改善；曾试验将布局测量改到绘制后（FCP 仍约 1,560ms，无收益）以及把 WebGL 构造延后到首帧后（FCP 可提前到约 1.0s，但新增约 1.1s 后续长任务、总 blocking 上升），两者均已回退。低端实体手机 GPU、Firefox/Safari 与实地中国网络仍未实测；既有功能限制同第 5 节。
