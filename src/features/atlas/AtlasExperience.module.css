@@ -114,9 +114,24 @@
   filter: drop-shadow(0 0.045em 0.07em color-mix(in srgb, var(--ink-deep) 68%, transparent));
 }
 
+/* background-clip: text paints only inside each glyph span's box. The tight
+   0.88 line-height cuts the descenders of the gradient-filled characters, and
+   the negative display tracking lets their right edges overhang the advance
+   box. Extend the paint box 0.14em downwards and 0.06em to the right; equal
+   negative margins keep the logotype's original flex footprint and baseline.
+   Gradient stops below are rescaled by 0.88 / 1.02 to preserve their colours
+   at the original vertical positions. */
+.titleWarm,
+.titleLine {
+  padding-right: 0.06em;
+  padding-bottom: 0.14em;
+  margin-right: -0.06em;
+  margin-bottom: -0.14em;
+}
+
 /* “温”字下缘自纸白沉入日光金、再暖成余烬橙。 */
 .titleWarm {
-  background: linear-gradient(176deg, var(--paper) 22%, var(--paper) 36%, var(--gold) 72%, var(--ember) 106%);
+  background: linear-gradient(176deg, var(--paper) 18.98%, var(--paper) 31.06%, var(--gold) 62.12%, var(--ember) 91.45%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -125,7 +140,7 @@
 
 /* “线”字下缘凝成冰芯青，像一条冷锋穿过字形。 */
 .titleLine {
-  background: linear-gradient(177deg, var(--paper) 26%, var(--paper) 42%, var(--frost) 100%);
+  background: linear-gradient(177deg, var(--paper) 22.43%, var(--paper) 36.24%, var(--frost) 86.27%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
