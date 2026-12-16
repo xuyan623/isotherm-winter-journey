@@ -266,3 +266,27 @@
 - **上线复验**：修复提交 `d3d2cbb` 与文档提交 `de5ce47` 推送后，帽子云自动重建并从公网提供与本地逐字节一致的 12 个 `dist/assets` 文件（含新 `index-B72CdNNM.js`、`index-zvVXzqGb.css` 与两字体）。2026-12-16 12:20 CST 用全新浏览器上下文访问 `https://isotherm1215-10l3s4cb.maozi.io`：桌面 1440×900、1707×950@DPR1.5、1920×1080 下两字体状态均为 loaded，渐变字墨迹底缘相对绘制盒余量约 10.6–16.3px、右缘余量约 6px，无溢出；桌面从首页进入漠河切片后点击标题、主视觉与旁白保持打开、URL/历史不变、底层等温场暂停，Esc 后恢复并归还焦点；手机 390×844 深链切片触控轻点标题/主视觉/旁白不关闭，三时刻与关闭正常且无横向溢出；两端 console/page/network 错误均为 0。线上裁片见 [live-title-fixed-1707px-crop.png](../artifacts/screenshots/live-title-fixed-1707px-crop.png)。若用户浏览器仍保留旧版缓存，刷新页面即可获取新哈希 CSS。
 
 > 注：字体文件校验不变；相对 7.2 的中间构建，标题裁切修复只使主 CSS 从 49,681B 增至 49,826B（raw），首屏 CSS 传输与总传输仍远低于预算。
+
+## 8. 2026-12-16 审美质感改版 · Kimi K3.1 Pro 评审（Lead）
+
+### 8.1 评审方式与约束
+
+- 用户反馈原话：“寻冬（整体）、冰火对决（整体）、登机牌（主要是背景）和网站图标，他们的配色和不同颜色之间的过度设计导致了整体呈现出一种异样和廉价感”。
+- DSH 当前子代理路由把 Kimi 拦住（`dsh-opencode-go/kimi-k3.1-pro` 返回 `not allowed by the current subagent model selection setting`），按用户授权与兜底，主代理将四区真实截图和关键颜色/渐变/过渡代码整理为 [KIMI-PROMPT.md](../artifacts/design-review/KIMI-PROMPT.md) 与 9 张 PNG；用户在新窗口把材料交给 **Kimi K3.1 Pro**，其未读取仓库、未调用工具、未渲染页面，只返回文字设计处方。主代理结合渲染对比度与无障碍约束落地。
+- 评审方向：以「墨色极夜、纸白编辑、霜青与氧化黄铜数据色」统一，冷暖只解释温度，不再兼任装饰、照明与滤镜；保留编辑旅行杂志识别、功能、文案与布局骨架。
+
+### 8.2 四区实际改动
+
+| 区域 | 改版前问题（Kimi 诊断） | 已落地改动 |
+|---|---|---|
+| 寻冬整体 | 地图过曝/过饱和，暖金与青白等高线争夺注意，标题三色渐变与橙金旋钮/彩线抢眼，筛选后标签淡到难读 | 背光单墨青池；标题纸白主导 62%/68% 后下缘轻染色；纯色陶红平按钮+墨字无外光晕/脉冲，hover 160ms；WebGL `1.08` 曝光、`1.10` 饱和度、`.018` 颗粒、`.24` 暗角、`1.02+.02E` 前置增益；6 mood 固定 cold/warm，只调 bias/contrast/energy(.88–.98)/tempo，混合约 320ms；未命中标签 opacity1/filter none |
+| 冰火对决整体 | 彩色五层 scrim 糊住照片，白芯+16px 彩色光弧与彩虹手柄盖过照片与读数 | section 纯墨色线性底；两层 scrim（中性底部渐隐+14% cold/warm 方向薄染）；删 halo/beamWide/spectrumGlow 与 conic 环；手柄纯墨蓝 #0a1f29、纸白42%边；大温度纸白无阴影，小标/圆点/条形左冷右暖，光谱面板纯 #071923；入场 260–300ms、条 280/180ms；保留照片原始光影并以实测中性渐隐保证亮背景可读 |
+| 登机牌背景（主） | 右上暖橙与左下冰青在墨底形成褐/橄榄浊色，条带与斜线纹理过杂；票纸金青高光与橙金渐变按钮加剧廉价 | 暗底仅一团 rgba(216,184,117,.055) 黄铜柔光+墨色三段渐变；无左冷光；环色 rgba(216,184,117,.06)/opacity.55/mask42%；点阵 .07/opacity.4 去斜线；票纸纯象牙线性渐变+低黑投影+纸白边；下载按钮哑光 #d8b875/墨字无光晕；温区带冷蓝→暖灰→陶红；印章为 32% accent + 68% 纸白淡彩。导出海报、品牌字标与粒子色同步 |
+| favicon | 三色渐变在 16/32px 糊成彩线，白点与波峰粘连，深色标签页底板无边界 | 纯色：底板 #0A1F29 rx13 + #42565E 描边，波线 #A9D8D4 6px，观测点 #D96F4E r5 + #06151D 1.5px 分离描边；无 gradient/defs |
+
+### 8.3 验证证据
+
+- **设计系统回归** [design-system.spec.ts](../tests/e2e/design-system.spec.ts) 新增 3 条（D01 色板/寻冬/标签，D02 对决 scrim/光弧/读数/动效，D03 登机牌/favicon），真实浏览器计算样式全部通过；`atlas.test.ts`/`destination-atmosphere.test.ts` 更新为新色板期望，`npm test` 142/142。
+- **渲染对比度**：`duel-contrast.mjs` 先实测去掉彩雾后的亮海景：右侧大号温度最低 2.73:1、小号黄铜极性标仅 1.43:1，不满足门槛；据此加深底部中性渐隐，再测最低值：桌面大字左 13.38:1 / 右 10.31:1，小标左 7.04:1 / 右 5.39:1；手机大字左 15.28:1 / 右 13.47:1，小标左 7.92:1 / 右 7.39:1。静态令牌：墨字/黄铜 9.74、墨字/陶红 5.59、纸白/墨底 16.41、冷蓝/墨底 9.00、黄铜/墨底 9.74。
+- **最终构建指纹**：CSS `assets/index-BrcCQrzV.css`（raw 47,995B / gzip 10,801B）；JS `assets/index-ChHdnqTB.js`（raw 485,713B / gzip 159,425B）；首屏 JS+CSS gzip **170,226B / 166.2KiB ≤200KiB**；资源+文档 wire **914,796B**（17 项，字体 2 个 590,808B、图片 5 项 103,970B），`artifacts/screenshots/performance-budget.json`。
+- **最终构建判定（本地）**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142**；`npx playwright test` **51 passed / 0 failed（3.3m，EXIT=0）**，日志 [qa-redesign-run-final.log](../artifacts/screenshots/qa-redesign-run-final.log)；`tests/e2e/performance.spec.ts --repeat-each=3` **6/6 passed（18.1s，EXIT=0）**。覆盖 axe 四态、键盘/焦点、减弱动态、390/768 响应式、字体九视口几何、切片刻画、对决/长卷/登机牌全流程、PNG 导出与失败重试、无 WebGL/断图/存储/剪贴板/畸形 URL。改版前后桌面/手机真实截图分别见 `artifacts/design-review/` 与 `artifacts/design-review-after/`。
