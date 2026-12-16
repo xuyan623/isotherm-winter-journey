@@ -240,7 +240,7 @@
 
 ## 7. 2026-12-16 性能优化与切片交互修复复测（Lead）
 
-- **最终构建指纹（含 7.3 字体裁切修复）**：入口 JS `assets/index-B72CdNNM.js`（raw 486,217B / gzip level 9 159,578B）+ CSS `assets/index-zvVXzqGb.css`（raw 49,826B / gzip 11,038B）；懒加载对决 `DuelSection-BYiUuiVR.js`，字体为 `noto-sans-sc-wght-subset-CzKgEjcd.woff2` 与 `noto-serif-sc-900-subset-D28WTiia.woff2`（与裁切修复前字节一致）。
+- **最终构建指纹（含 7.3 字体裁切修复）**：入口 JS `assets/index-B72CdNNM.js`（raw 486,217B / gzip level 9 159,578B）+ CSS `assets/index-zvVXzqGb.css`（raw 49,826B / gzip 11,038B）；懒加载对决 `DuelSection-0YxuFL6f.js`，字体为 `noto-sans-sc-wght-subset-CzKgEjcd.woff2` 与 `noto-serif-sc-900-subset-D28WTiia.woff2`（与裁切修复前字节一致）。
 - **最终判定**：`npx tsc --noEmit` 0 错；`npm run lint` 0 错；`npm test` **142/142** 通过（移除 2 条已删除点击关闭常量的旧单测，补 1 条非 DOM 键盘目标单测）；`npx playwright test` **48 passed / 0 failed（3.3m，EXIT=0）**，最终日志 [qa-perf-run-final.log](../artifacts/screenshots/qa-perf-run-final.log)。性能门槛（6/6 连续复跑）、标题字形几何与全部既有交互/导出/无障碍回归均通过。
 
 ### 7.1 缺陷根因与修复证据
@@ -263,5 +263,6 @@
 - **现象**：用户反馈首页大字「等温线」后两个字被切割。真实 Edge 截图与 1707×950 DPR1.5 复现显示，「温」「线」下缘部分笔画缺失；两者用 `background-clip: text` 与透明文字填色，背景渐变仅绘制在元素的 padding box 内。CSS 为紧凑大字设置 `line-height:0.88`、`letter-spacing:-0.038em`，字形墨迹下缘/右缘超出 span 盒后被裁掉。基线构建同样存在（如 320×720 时底缘墨迹比绘制盒低约 5.66px），不是子集缺字或字体未加载；两字体 `document.fonts` 均为 loaded 且覆盖所需字符。
 - **修复**：仅对 `.titleWarm, .titleLine` 增加 `padding-bottom:0.14em`、`padding-right:0.06em` 与等量负 `margin-bottom/margin-right`，既扩展渐变绘制区域又保持原有三字间距、标题行盒高度和下方标语位置；同时按新绘制高度等比换算两段渐变停靠点（0.88/1.02）以保留原色阶。普通纸白前景色「等」不变。
 - **回归验证**：新增 [typography.spec.ts](../tests/e2e/typography.spec.ts) 的 `[A16-title-ink]`，在全新上下文中覆盖 320×720、390×844、768×1024、1024×768、1215×760、1440×900、1707×950、1920×1080、2560×1440 九个视口，用 Canvas `measureText` 的实际墨迹升降部与左右边界对比渲染后的 span 渐变绘制盒，并确认页面无横向溢出。修复前该用例在 320px 处失败（底缘超出约 5.66px）；修复后通过。人工复核 1707×950 DPR1.5 截图确认后两字笔画完整、与「等」及标语对齐正常。全量 48 项 E2E 包含该新用例、既有移动视觉、减弱动态、无障碍、登机牌 Canvas 海报导出与重试等，全部通过。裁切前后证据：[用户反馈裁片](../artifacts/screenshots/font-clip-before-user-edge.png)、[修复后 1707px 标题裁片](../artifacts/screenshots/font-clip-after-1707-title.png)。
+- **上线复验**：修复提交 `d3d2cbb` 与文档提交 `de5ce47` 推送后，帽子云自动重建并从公网提供与本地逐字节一致的 12 个 `dist/assets` 文件（含新 `index-B72CdNNM.js`、`index-zvVXzqGb.css` 与两字体）。2026-12-16 12:20 CST 用全新浏览器上下文访问 `https://isotherm1215-10l3s4cb.maozi.io`：桌面 1440×900、1707×950@DPR1.5、1920×1080 下两字体状态均为 loaded，渐变字墨迹底缘相对绘制盒余量约 10.6–16.3px、右缘余量约 6px，无溢出；桌面从首页进入漠河切片后点击标题、主视觉与旁白保持打开、URL/历史不变、底层等温场暂停，Esc 后恢复并归还焦点；手机 390×844 深链切片触控轻点标题/主视觉/旁白不关闭，三时刻与关闭正常且无横向溢出；两端 console/page/network 错误均为 0。线上裁片见 [live-title-fixed-1707px-crop.png](../artifacts/screenshots/live-title-fixed-1707px-crop.png)。若用户浏览器仍保留旧版缓存，刷新页面即可获取新哈希 CSS。
 
 > 注：字体文件校验不变；相对 7.2 的中间构建，标题裁切修复只使主 CSS 从 49,681B 增至 49,826B（raw），首屏 CSS 传输与总传输仍远低于预算。

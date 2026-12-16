@@ -122,7 +122,7 @@ python scripts/fonts/build-font-subsets.py
 
 #### 最终构建与优化结果
 
-- **构建指纹（字体裁切修复后最终版）**：入口 `assets/index-B72CdNNM.js` + `assets/index-zvVXzqGb.css`；字体 `noto-sans-sc-wght-subset-CzKgEjcd.woff2`（可变 100–900）、`noto-serif-sc-900-subset-D28WTiia.woff2`；懒加载对决 `DuelSection-BYiUuiVR.js` 独立拆分。
+- **构建指纹（字体裁切修复后最终版）**：入口 `assets/index-B72CdNNM.js` + `assets/index-zvVXzqGb.css`；字体 `noto-sans-sc-wght-subset-CzKgEjcd.woff2`（可变 100–900）、`noto-serif-sc-900-subset-D28WTiia.woff2`；懒加载对决 `DuelSection-0YxuFL6f.js`、切片 `DestinationDialog-XKMmsEPu.js`、行程 `TripSection-D1Ye6pCQ.js`、来源 `SourcesDialog-CFexk2Pk.js` 独立拆分。
 - **资产规模**：`dist/assets` 由旧的 12,636,980B（5 JS、5 CSS、196 WOFF2 + 98 WOFF，大量无用的 WOFF 也被复制）降到 **1,292,510B**（5 JS、5 CSS、2 WOFF2，共 12 个文件），其中字体原始字节 **590,208B**；含全部公共摄影素材的完整 `dist/` 由 51.52MB / 548 文件降到约 40.17MB / 256 文件。首屏 JS+CSS 的 gzip 由约 267KB 降到 **170,616B（166.6KiB）**，预算收紧为 200KiB。
 - **字体策略**：不再引入 Fontsource 的全量 `@font-face` CSS（旧主 CSS 约 82% 是字体声明），改为 `src/styles/fonts.css` 中两个本地 `@font-face`。可变无衬线保留 100–900 全字重，展示衬线保持 900；子集覆盖当前 UI 与 Canvas 海报全部文案（1,279 个请求字符，无衬线覆盖全部；衬线缺的 ℃/箭头/数学符号等由同一无衬线回退）。新文案可按上文脚本重建；`@fontsource/*` 依赖已从 `package.json`/锁文件移除。
 - **首页字体裁切修复**：用户上线后发现「等温线」后两字「温」「线」被切割。根因不是子集缺字，而是 `.titleWarm/.titleLine` 用 `background-clip:text` 上色时，背景只在 span 的盒内绘制，而标题为 `line-height: 0.88` 与负字距，字形下缘及右侧实际超出盒；旧构建已有此缺陷。修复为仅给这两个渐变字增加 `padding-bottom: 0.14em`、`padding-right: 0.06em` 并用等量负 `margin` 抵消，保持原有间距、行盒与标题下方短句的位置；渐变接点按新增绘制区域等比调整以保留原色阶。「等」仍使用普通文字前景色，不受影响。新增 [typography.spec.ts](tests/e2e/typography.spec.ts) 在 320/390/768/1024/1215/1440/1707/1920/2560 九种宽度用真实字形墨迹边界核对渐变绘制盒并检查无横向溢出，修复前失败、修复后 1/1 通过。
@@ -156,6 +156,8 @@ python scripts/fonts/build-font-subsets.py
 **运行时帧表现**（同一 1440×900 硬件 GPU 基准，6s 窗口）：优化前打开切片时底层 `IsothermField.tick` 289 次与切片 `AmbientCanvas` 289 次同时运行，各约 48fps，帧 p95 32.8ms，62 帧间隔 >25ms；最终构建切片空闲窗口内 `tick` 0 次、仅 `AmbientCanvas` 1,079 次绘制，帧 p95 **5.7ms**、max 6.5ms、>25ms 帧 **0**、长任务 **0**。切换目的地及切换午/夜后 `tick` 仍为 0；关闭切片后 `tick` 立即恢复；合成隐藏时所有 rAF 归零。首屏等温场静止时约 58.6fps、p95 24.75ms、6s 内长任务 0。脚本已按真实事件状态输出帧间隔，不用轮询注入延迟作为交互耗时。
 
 **最终质量门槛结果**：`npx tsc --noEmit` 与 `npm run lint` 均 0 错；`npm test` **142 / 142** 通过；`npx playwright test` **48 / 48 通过**（3.3 分钟，无重试/跳过）；性能预算门槛连续 3 次独立复跑 6 / 6 通过。逐项证据与全套日志见 [`docs/qa-report.md`](docs/qa-report.md) 的 2026-12-16 追加章节。
+
+**上线复验**：修复提交推送后帽子云自动重建，2026-12-16 12:20 CST 公网页面入口已为 `index-B72CdNNM.js` / `index-zvVXzqGb.css`，线上 12 个 `dist/assets` 文件均与本地构建逐字节一致；全新浏览器上下文在公网 1440×900、1707×950@1.5x、1920×1080 下确认渐变标题无裁切，桌面与手机触控复验无报错且切片点击不回退。
 
 ### 历史交付实测记录（2026-12-15）
 
