@@ -6,10 +6,7 @@
   overflow-x: clip;
   padding: clamp(4rem, 7vw, 6.75rem) 0 clamp(4.25rem, 7.5vw, 7rem);
   color: var(--paper);
-  background:
-    radial-gradient(ellipse 52% 38% at 8% 6%, rgba(184, 241, 236, 0.09), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 94% 12%, rgba(255, 107, 61, 0.1), transparent 72%),
-    linear-gradient(180deg, var(--ink-deep) 0%, #05131b 38%, var(--ink) 100%);
+  background: linear-gradient(180deg, #030c11 0%, #06151d 100%);
   font-family: var(--font-sans);
 }
 
@@ -48,7 +45,7 @@
   flex: none;
   width: 2.25rem;
   height: 1px;
-  background: linear-gradient(90deg, var(--frost), var(--ember));
+  background: var(--line-strong);
 }
 
 .title {
@@ -59,7 +56,6 @@
   font-size: clamp(2.9rem, 5.8vw, 5.25rem);
   line-height: 1.06;
   letter-spacing: 0.06em;
-  text-shadow: 0 0 3rem rgba(184, 241, 236, 0.12);
 }
 
 .subtitle {
@@ -82,14 +78,14 @@
 }
 
 .markCold {
-  color: var(--frost);
+  color: var(--cold);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.34em;
 }
 
 .markWarm {
-  color: var(--ember);
+  color: var(--warm);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.34em;
@@ -100,7 +96,7 @@
   position: relative;
   display: block;
   height: 1px;
-  background: linear-gradient(90deg, rgba(184, 241, 236, 0.78), rgba(244, 241, 232, 0.4) 50%, rgba(255, 107, 61, 0.82));
+  background: linear-gradient(90deg, var(--cold), rgba(244, 241, 232, 0.28) 50%, var(--warm));
 }
 
 .markAxis > span {
@@ -112,7 +108,7 @@
   border: 1px solid var(--paper);
   border-radius: 50%;
   background: var(--ink-deep);
-  box-shadow: 0 0 0.6rem rgba(244, 241, 232, 0.55);
+  box-shadow: none;
   transform: translate(-50%, -50%);
 }
 
@@ -160,6 +156,10 @@
   justify-self: end;
 }
 
+/* The two poles own colour; city accents stay on seals. */
+.control.controlLeft { --accent: var(--cold); --accent-rgb: var(--cold-rgb); }
+.control.controlRight { --accent: var(--warm); --accent-rgb: var(--warm-rgb); }
+
 .controlTag {
   display: inline-flex;
   align-items: center;
@@ -178,8 +178,7 @@
   height: 0.4rem;
   border-radius: 50%;
   background-color: rgb(var(--accent-rgb));
-  box-shadow: 0 0 0.65rem rgba(var(--accent-rgb), 0.72);
-  transition: background-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .controlLatin {
@@ -215,7 +214,7 @@
   width: 100%;
   height: 3rem;
   padding: 0 2.6rem 0 1rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.44);
+  border: 1px solid rgba(244, 241, 232, 0.24);
   border-radius: 2px;
   background-color: rgba(4, 16, 23, 0.82);
   color: var(--paper);
@@ -230,8 +229,8 @@
 }
 
 .select:hover {
-  border-color: rgb(var(--accent-rgb));
-  background-color: rgba(var(--accent-rgb), 0.11);
+  border-color: rgba(var(--accent-rgb), 0.62);
+  background-color: rgba(var(--accent-rgb), 0.06);
 }
 
 .select:focus-visible {
@@ -275,9 +274,9 @@
 }
 
 .enterButton:hover {
-  border-color: rgb(var(--accent-rgb));
-  background-color: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  border-color: var(--line-strong);
+  background-color: rgba(244, 241, 232, 0.08);
+  color: var(--paper);
 }
 
 .enterButton:active {
@@ -306,16 +305,16 @@
   height: 3.25rem;
   border: 1px solid rgba(244, 241, 232, 0.34);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 25%, #153444, #071721 72%);
+  background: var(--ink-raised);
   color: var(--paper);
-  box-shadow: 0 0 0 0.3rem rgba(3, 12, 17, 0.4), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
   transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
 .swapButton:hover {
-  color: var(--frost);
-  border-color: rgba(184, 241, 236, 0.78);
-  box-shadow: 0 0 0 0.3rem rgba(3, 12, 17, 0.4), 0 0 1.5rem rgba(184, 241, 236, 0.22), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
+  color: var(--paper);
+  border-color: rgba(244, 241, 232, 0.6);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
 }
 
 .swapButton:active {
@@ -358,14 +357,14 @@
 }
 
 .layerRight {
-  --glow-x: 84%;
   --tint-angle: 252deg;
+  --pole-rgb: var(--warm-rgb);
   z-index: 1;
 }
 
 .layerLeft {
-  --glow-x: 16%;
   --tint-angle: 108deg;
+  --pole-rgb: var(--cold-rgb);
   z-index: 2;
   clip-path: polygon(0 0, calc(var(--split) * 1%) 0, calc(var(--split) * 1% - 5vw) 100%, 0 100%);
 }
@@ -373,7 +372,7 @@
 .photoSwap {
   position: absolute;
   inset: 0;
-  animation: layerIn 760ms var(--ease-out) both;
+  animation: layerIn 300ms var(--ease-out) both;
 }
 
 .photoFill {
@@ -400,12 +399,10 @@
   display: block;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 78% 92% at var(--glow-x) 68%, rgba(var(--accent-rgb), 0.48) 0%, rgba(var(--accent-rgb), 0.14) 38%, transparent 68%),
-    linear-gradient(to top, rgba(3, 12, 17, 0.92) 0%, rgba(3, 12, 17, 0.54) 26%, rgba(3, 12, 17, 0.12) 55%, rgba(3, 12, 17, 0.2) 100%),
-    linear-gradient(var(--tint-angle), color-mix(in srgb, var(--accent-deep) 84%, transparent) 0%, color-mix(in srgb, var(--accent-deep) 30%, transparent) 38%, transparent 64%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent-ink) 62%, transparent) 0%, transparent 36%),
-    linear-gradient(to top, rgba(var(--accent-rgb), 0.24) 0%, transparent 34%);
-  animation: scrimIn 820ms var(--ease-out) both;
+    /* Neutral caption fade: measured to keep paper numerals and polar labels legible on bright photos. */
+    linear-gradient(to top, rgba(3, 12, 17, 0.98) 0%, rgba(3, 12, 17, 0.90) 18%, rgba(3, 12, 17, 0.78) 34%, rgba(3, 12, 17, 0.34) 52%, transparent 72%),
+    linear-gradient(var(--tint-angle), rgba(var(--pole-rgb), 0.14), transparent 62%);
+  animation: scrimIn 260ms var(--ease-out) both;
 }
 
 .labelFieldLeft,
@@ -448,25 +445,28 @@
   display: flex;
   flex-direction: column;
   gap: clamp(0.2rem, 0.65vh, 0.5rem);
-  animation: stampIn 680ms var(--ease-out) both;
+  animation: stampIn 280ms var(--ease-out) both;
 }
 
 .tempKicker {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--accent);
+  color: var(--fg-muted);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.4;
   text-shadow: 0 1px 12px rgba(3, 12, 17, 0.92);
-  transition: color var(--dur-base) ease;
+  transition: none;
 }
+
+.tempStampLeft .tempKicker { color: var(--cold); }
+.tempStampRight .tempKicker { color: var(--warm); }
 
 .tempBig {
   display: block;
-  color: var(--accent);
+  color: var(--paper);
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: clamp(3.4rem, 8vw, 8.75rem);
@@ -474,8 +474,7 @@
   line-height: 0.86;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  text-shadow: 0 2px 28px rgba(3, 12, 17, 0.84), 0 0 48px rgba(var(--accent-rgb), 0.38);
-  transition: color var(--dur-base) ease;
+  text-shadow: none;
 }
 
 .placeRow {
@@ -533,39 +532,12 @@
   pointer-events: none;
 }
 
-.halo {
-  position: absolute;
-  inset: 0;
-  display: block;
-  filter: blur(16px);
-  opacity: 0.86;
-  animation: haloIn 720ms var(--ease-out) both;
-}
-
-.beamWide {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background-color: rgb(var(--accent-rgb));
-  clip-path: polygon(calc(var(--split) * 1% - 24px) 0, calc(var(--split) * 1% + 24px) 0, calc(var(--split) * 1% - 5vw + 24px) 100%, calc(var(--split) * 1% - 5vw - 24px) 100%);
-}
-
-.haloLeft .beamWide {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 42%, transparent 82%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 42%, transparent 82%);
-}
-
-.haloRight .beamWide {
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.62) 42%, transparent 82%);
-  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.62) 42%, transparent 82%);
-}
-
 .seamCore {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--seam-from) 0%, #ffffff 46%, var(--seam-to) 100%);
-  clip-path: polygon(calc(var(--split) * 1% - 1.25px) 0, calc(var(--split) * 1% + 1.25px) 0, calc(var(--split) * 1% - 5vw + 1.25px) 100%, calc(var(--split) * 1% - 5vw - 1.25px) 100%);
-  opacity: 0.96;
+  background: linear-gradient(to bottom, var(--cold) 0%, rgba(244, 241, 232, 0.72) 50%, var(--warm) 100%);
+  clip-path: polygon(calc(var(--split) * 1% - 1px) 0, calc(var(--split) * 1% + 1px) 0, calc(var(--split) * 1% - 5vw + 1px) 100%, calc(var(--split) * 1% - 5vw - 1px) 100%);
+  opacity: 0.68;
 }
 
 .handle {
@@ -580,28 +552,14 @@
   gap: 0.22rem;
   width: clamp(3.25rem, 4.4vw, 4rem);
   aspect-ratio: 1;
-  border: 1px solid rgba(244, 241, 232, 0.52);
+  border: 1px solid rgba(244, 241, 232, 0.42);
   border-radius: 50%;
   color: var(--paper);
-  background: radial-gradient(circle at 32% 24%, rgba(244, 241, 232, 0.26), transparent 44%), linear-gradient(145deg, #173848 0%, #081a25 55%, #030c11 100%);
-  box-shadow: 0 0 0 0.32rem rgba(3, 12, 17, 0.34), 0 1rem 2.5rem rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: #0a1f29;
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.32);
   pointer-events: none;
   transform: translate(-50%, -50%);
-  transition: box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-
-.handle::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  padding: 2px;
-  border-radius: 50%;
-  background: conic-gradient(from 190deg, var(--frost), rgba(184, 241, 236, 0.16) 72deg, var(--gold) 138deg, var(--ember) 190deg, rgba(255, 107, 61, 0.16) 262deg, var(--frost) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.9;
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .handleChevronLeft,
@@ -646,7 +604,7 @@
   border-color: var(--paper);
   outline: 3px solid var(--focus);
   outline-offset: 6px;
-  box-shadow: 0 0 0 0.32rem rgba(3, 12, 17, 0.52), 0 0 0 0.85rem rgba(255, 210, 122, 0.22), 0 1rem 2.5rem rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 0 0.32rem rgba(3, 12, 17, 0.52);
 }
 
 .stage:has(.range:focus-visible) .handleHint {
@@ -728,41 +686,8 @@
   border: 1px solid rgba(244, 241, 232, 0.14);
   border-radius: 2px;
   color: var(--paper);
-  background: linear-gradient(180deg, #071923 0%, #05131c 52%, #040f17 100%);
-  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(244, 241, 232, 0.08);
-}
-
-.spectrum::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 2;
-  height: 1px;
-  background: linear-gradient(90deg, var(--frost), rgba(244, 241, 232, 0.22) 45%, rgba(244, 241, 232, 0.22) 55%, var(--ember));
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.spectrumGlow {
-  position: absolute;
-  top: -30%;
-  bottom: -30%;
-  z-index: 0;
-  width: 55%;
-  pointer-events: none;
-  animation: scrimIn 820ms var(--ease-out) both;
-}
-
-.spectrumGlowLeft {
-  left: -16%;
-  background: radial-gradient(ellipse at 28% 38%, rgba(var(--accent-rgb), 0.17), transparent 64%);
-}
-
-.spectrumGlowRight {
-  right: -16%;
-  background: radial-gradient(ellipse at 72% 52%, rgba(var(--accent-rgb), 0.15), transparent 64%);
+  background: #071923;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
 }
 
 .spectrumHead {
@@ -783,7 +708,7 @@
   min-width: 0;
   color: var(--paper);
   line-height: 1.2;
-  animation: valueIn 520ms var(--ease-out) both;
+  animation: valueIn 260ms var(--ease-out) both;
 }
 
 .sideBadgeLeft {
@@ -799,10 +724,11 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background-color: rgb(var(--accent-rgb));
-  box-shadow: 0 0 0.75rem rgba(var(--accent-rgb), 0.65);
-  transition: background-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  transition: background-color var(--dur-fast) ease;
 }
+
+.sideBadgeLeft .sideBadgeDot { background-color: var(--cold); }
+.sideBadgeRight .sideBadgeDot { background-color: var(--warm); }
 
 .sideBadgeName {
   color: var(--paper);
@@ -1007,30 +933,30 @@
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.01em;
   line-height: 1.35;
-  animation: valueIn 480ms var(--ease-out) both;
+  animation: valueIn 260ms var(--ease-out) both;
 }
 
 .valueScore {
-  color: var(--accent);
+  color: var(--paper);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 700;
-  text-shadow: 0 0 1rem rgba(var(--accent-rgb), 0.3);
-  transition: color var(--dur-base) ease, text-shadow var(--dur-base) ease;
+  text-shadow: none;
+  transition: none;
 }
 
 .qualifier {
   flex: none;
   display: inline-block;
   padding: 0.08rem 0.38rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.42);
+  border: 1px solid rgba(244, 241, 232, 0.24);
   border-radius: 1px;
-  background-color: rgba(var(--accent-rgb), 0.09);
-  color: var(--accent);
+  background-color: rgba(244, 241, 232, 0.045);
+  color: rgba(244, 241, 232, 0.78);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.45;
-  animation: valueIn 480ms var(--ease-out) both;
+  animation: valueIn 260ms var(--ease-out) both;
 }
 
 .track {
@@ -1062,19 +988,17 @@
   z-index: 1;
   display: block;
   border-radius: 1px;
-  background-color: rgb(var(--accent-rgb));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   transform: scaleX(var(--strength, 0));
-  transition: transform 640ms var(--ease-out), background-color 520ms ease;
+  transition: transform 280ms var(--ease-out), background-color 180ms ease;
 }
 
 .barLeft {
-  background-image: linear-gradient(270deg, rgba(3, 12, 17, 0.28) 0%, rgba(255, 255, 255, 0.16) 75%, rgba(255, 255, 255, 0.42) 100%);
+  background-color: var(--cold);
   transform-origin: right center;
 }
 
 .barRight {
-  background-image: linear-gradient(90deg, rgba(3, 12, 17, 0.28) 0%, rgba(255, 255, 255, 0.16) 75%, rgba(255, 255, 255, 0.42) 100%);
+  background-color: var(--warm);
   transform-origin: left center;
 }
 
@@ -1100,11 +1024,6 @@
 @keyframes scrimIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes haloIn {
-  from { opacity: 0; }
-  to { opacity: 0.86; }
 }
 
 @keyframes stampIn {
@@ -1301,11 +1220,9 @@
   .photoSwap,
   .scrim,
   .tempContent,
-  .halo,
   .value,
   .qualifier,
-  .sideBadge,
-  .spectrumGlow {
+  .sideBadge {
     animation: none;
   }
 

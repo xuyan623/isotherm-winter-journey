@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSPropert
 import { Icon } from '../../components/Icon';
 import { ResponsivePhoto } from '../../components/ResponsivePhoto';
 import { Seal } from '../../components/Seal';
-import { ACCENTS } from '../../data/taxonomy';
 import { joinClassNames, signedTemp } from '../../lib/format';
 import type { Destination, MediaEntry } from '../../types/domain';
 import {
@@ -211,10 +210,6 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
   };
 
   const stageStyle = { '--split': split } as CssVars;
-  const seamCoreStyle = {
-    '--seam-from': ACCENTS[left.accent].color,
-    '--seam-to': ACCENTS[right.accent].color,
-  } as CssVars;
 
   return (
     <section ref={sectionRef} id="duel" className={styles.section} aria-labelledby="duel-title" data-testid="duel-section">
@@ -348,13 +343,7 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
         </div>
 
         <div className={styles.seam} aria-hidden="true">
-          <span key={`halo-left-${left.id}`} className={joinClassNames(styles.halo, styles.haloLeft)} data-accent={left.accent}>
-            <span className={styles.beamWide} />
-          </span>
-          <span key={`halo-right-${right.id}`} className={joinClassNames(styles.halo, styles.haloRight)} data-accent={right.accent}>
-            <span className={styles.beamWide} />
-          </span>
-          <span className={styles.seamCore} style={seamCoreStyle} />
+          <span className={styles.seamCore} />
         </div>
 
         <div className={styles.handle} data-testid="duel-handle" aria-hidden="true">
@@ -386,8 +375,6 @@ export function DuelSection({ destinations, media, pair, onPairChange, onOpenDes
 
       <div className={styles.spectrumWrap}>
         <div className={styles.spectrum} data-testid="duel-spectrum">
-          <span key={`glow-left-${left.id}`} className={joinClassNames(styles.spectrumGlow, styles.spectrumGlowLeft)} data-accent={left.accent} aria-hidden="true" />
-          <span key={`glow-right-${right.id}`} className={joinClassNames(styles.spectrumGlow, styles.spectrumGlowRight)} data-accent={right.accent} aria-hidden="true" />
           <div className={styles.spectrumHead}>
             <div key={`badge-left-${left.id}`} className={joinClassNames(styles.sideBadge, styles.sideBadgeLeft)} data-accent={left.accent} data-testid="duel-badge-left">
               <span className={styles.sideBadgeDot} aria-hidden="true" />
