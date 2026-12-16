@@ -64,14 +64,14 @@ describe('buildAtmosphereProfile', () => {
     }
   });
 
-  it('prefers warm gold tones for sea glitter and pale green for mist', () => {
+  it('prefers muted brass for sea glitter, rose for mist accents and terracotta embers', () => {
     const sea = buildAtmosphereProfile('sea', 'afternoon', ACCENTS.gold.color);
-    expect(sea.colors).toContain('#FFD27A');
+    expect(sea.colors).toContain('#D8B875');
     const mist = buildAtmosphereProfile('mist', 'morning', ACCENTS.rose.color);
     expect(mist.colors).toContain('#E6F4EA');
-    expect(mist.colors).toContain('#F59AA7');
+    expect(mist.colors).toContain('#C98D96');
     const ember = buildAtmosphereProfile('ember', 'night', ACCENTS.ember.color);
-    expect(ember.colors).toEqual(expect.arrayContaining(['#FFD27A', '#FF6B3D', '#E5432C']));
+    expect(ember.colors).toEqual(expect.arrayContaining(['#D8B875', '#D96F4E', '#B94F3C']));
   });
 });
 
@@ -98,4 +98,3 @@ describe('canvas limits', () => {
     expect(ATMOSPHERE_MAX_COUNT).toBe(90);
   });
 });
-

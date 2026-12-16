@@ -13,8 +13,9 @@
   font-size: calc(var(--seal-size) * 0.56);
   line-height: 1;
   user-select: none;
-  background: var(--accent, var(--cinnabar));
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+  /* City accents stay on stamps and tags: tint the paper stock, keep dark ink. */
+  background: color-mix(in srgb, var(--accent, var(--cinnabar)) 32%, #f4f1e8);
+  box-shadow: inset 0 0 0 1px rgba(6, 21, 29, 0.1);
   transform: rotate(-3deg);
   isolation: isolate;
   overflow: hidden;
@@ -54,6 +55,7 @@
 .cinnabar {
   --accent: var(--cinnabar);
   --accent-ink: #fff6ee;
+  background: var(--cinnabar);
 }
 
 .outline {

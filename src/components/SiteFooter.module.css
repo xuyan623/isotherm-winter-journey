@@ -4,8 +4,8 @@
   padding: clamp(3rem, 6vw, 5rem) var(--page-pad) max(1.5rem, env(safe-area-inset-bottom));
   color: var(--paper);
   background:
-    radial-gradient(ellipse 70% 95% at 82% 12%, rgba(255, 210, 122, 0.08), transparent 60%),
-    radial-gradient(ellipse 55% 80% at 15% 100%, rgba(184, 241, 236, 0.08), transparent 65%),
+    radial-gradient(ellipse 70% 95% at 82% 12%, rgba(216, 184, 117, 0.055), transparent 60%),
+    radial-gradient(ellipse 55% 80% at 15% 100%, rgba(169, 216, 212, 0.06), transparent 65%),
     var(--ink-deep);
   border-top: 1px solid rgba(244, 241, 232, 0.12);
 }
@@ -62,7 +62,7 @@
 
 .action:hover {
   border-color: var(--frost);
-  background: rgba(184, 241, 236, 0.08);
+  background: rgba(142, 187, 211, 0.08);
   color: var(--frost);
 }
 

@@ -30,10 +30,10 @@ interface Tuning {
 }
 
 const PAPER = '#F4F1E8';
-const FROST = '#B8F1EC';
-const GOLD = '#FFD27A';
-const EMBER = '#FF6B3D';
-const CINNABAR = '#E5432C';
+const FROST = '#A9D8D4';
+const GOLD = '#D8B875';
+const EMBER = '#D96F4E';
+const CINNABAR = '#B94F3C';
 
 /** Six atmospheres, three moods each. All counts stay between 40 and 76. */
 const TUNING: Record<AtmosphereId, Record<MomentKey, Tuning>> = {
@@ -146,7 +146,7 @@ function paletteFor(atmosphere: AtmosphereId, moment: MomentKey, accent: string)
 /** Build the deterministic per-moment drawing profile consumed by AmbientCanvas. */
 export function buildAtmosphereProfile(atmosphere: AtmosphereId, moment: MomentKey, accentColor: string): AtmosphereProfile {
   const tuning = TUNING[atmosphere][moment];
-  const accent = expandHex(accentColor) ?? 'B8F1EC';
+  const accent = expandHex(accentColor) ?? 'A9D8D4';
   return {
     kind: atmosphere,
     count: tuning.count,
@@ -157,4 +157,3 @@ export function buildAtmosphereProfile(atmosphere: AtmosphereId, moment: MomentK
     scale: tuning.scale,
   };
 }
-

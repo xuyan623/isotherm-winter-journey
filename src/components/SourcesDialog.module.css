@@ -19,7 +19,7 @@
   flex-direction: column;
   max-height: min(90svh, 64rem);
   background:
-    radial-gradient(circle at 82% 0%, rgba(255, 210, 122, 0.26), transparent 34%),
+    radial-gradient(circle at 82% 0%, rgba(216, 184, 117, 0.18), transparent 34%),
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(6, 21, 29, 0.014) 4px),
     var(--paper);
   color: var(--ink);
@@ -69,7 +69,7 @@
 }
 
 .closeButton:focus-visible {
-  --focus: #b5321f;
+  --focus: #9a3f2d;
 }
 
 .body {

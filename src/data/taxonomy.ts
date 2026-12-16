@@ -60,12 +60,12 @@ export const ATMOSPHERES: readonly AtmosphereOption[] = [
 ] as const;
 
 export const ACCENTS: Record<AccentId, AccentTheme> = {
-  ice: { id: 'ice', label: '冰芯青', color: '#B8F1EC', deep: '#0C3A48', ink: '#04151B', soft: '#E6FBFA' },
-  cobalt: { id: 'cobalt', label: '极夜蓝', color: '#82B8FF', deep: '#122D59', ink: '#061224', soft: '#E8F1FF' },
-  gold: { id: 'gold', label: '日光金', color: '#FFD27A', deep: '#4A350E', ink: '#1A1204', soft: '#FFF3D6' },
-  ember: { id: 'ember', label: '余烬橙', color: '#FF7448', deep: '#4B1D11', ink: '#1B0905', soft: '#FFE7DD' },
-  jade: { id: 'jade', label: '松石绿', color: '#7ADAB6', deep: '#0E3B2C', ink: '#041611', soft: '#E5FAF2' },
-  rose: { id: 'rose', label: '山茶粉', color: '#F59AA7', deep: '#481C26', ink: '#1C080D', soft: '#FFE9ED' },
+  ice: { id: 'ice', label: '冰芯青', color: '#A9D8D4', deep: '#0F3A3F', ink: '#071A1C', soft: '#E8F3F1' },
+  cobalt: { id: 'cobalt', label: '极夜蓝', color: '#8EBBD3', deep: '#173A4D', ink: '#081822', soft: '#E9F2F7' },
+  gold: { id: 'gold', label: '日光金', color: '#D8B875', deep: '#4A3D21', ink: '#1A1509', soft: '#F5EDD9' },
+  ember: { id: 'ember', label: '余烬橙', color: '#D96F4E', deep: '#4D2217', ink: '#1B0A05', soft: '#F7DED5' },
+  jade: { id: 'jade', label: '松石绿', color: '#79B39B', deep: '#143B2D', ink: '#06160F', soft: '#E2F1EA' },
+  rose: { id: 'rose', label: '山茶粉', color: '#C98D96', deep: '#481C26', ink: '#1C080D', soft: '#F7E8EA' },
 };
 
 export const ACCENT_ORDER: readonly AccentId[] = ['ice', 'cobalt', 'gold', 'ember', 'jade', 'rose'];

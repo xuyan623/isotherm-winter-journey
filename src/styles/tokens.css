@@ -4,11 +4,18 @@
 
   /* Six core colours. */
   --ink: #06151d;
-  --frost: #b8f1ec;
+  --frost: #a9d8d4;
   --paper: #f4f1e8;
-  --ember: #ff6b3d;
-  --gold: #ffd27a;
-  --cinnabar: #e5432c;
+  --cobalt: #8ebbd3;
+  --cold: var(--cobalt);
+  --ember: #d96f4e;
+  --gold: #d8b875;
+  --warm: var(--gold);
+  --jade: #79b39b;
+  --rose: #c98d96;
+  --cinnabar: #b94f3c;
+  --cold-rgb: 142, 187, 211;
+  --warm-rgb: 216, 184, 117;
 
   /* Tonal surfaces. */
   --ink-raised: #0a1f29;
@@ -21,12 +28,12 @@
   --bg: var(--ink);
   --fg: var(--paper);
   --fg-muted: rgba(244, 241, 232, 0.7);
-  --fg-faint: rgba(244, 241, 232, 0.46);
+  --fg-faint: rgba(244, 241, 232, 0.58);
   --line: rgba(244, 241, 232, 0.16);
   --line-strong: rgba(244, 241, 232, 0.3);
   --panel: rgba(244, 241, 232, 0.06);
   --panel-strong: rgba(244, 241, 232, 0.11);
-  --focus: var(--gold);
+  --focus: #e5c98d;
 
   /* Two families only. */
   --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
@@ -89,16 +96,16 @@
   --line-strong: rgba(6, 21, 29, 0.32);
   --panel: rgba(6, 21, 29, 0.05);
   --panel-strong: rgba(6, 21, 29, 0.1);
-  --focus: #b5321f;
+  --focus: #9a3f2d;
 }
 
-/* Destination accents. Scoped by data-accent on any subtree. */
-[data-accent='ice'] { --accent: #b8f1ec; --accent-rgb: 184, 241, 236; --accent-deep: #0c3a48; --accent-ink: #04151b; --accent-soft: #e6fbfa; }
-[data-accent='cobalt'] { --accent: #82b8ff; --accent-rgb: 130, 184, 255; --accent-deep: #122d59; --accent-ink: #061224; --accent-soft: #e8f1ff; }
-[data-accent='gold'] { --accent: #ffd27a; --accent-rgb: 255, 210, 122; --accent-deep: #4a350e; --accent-ink: #1a1204; --accent-soft: #fff3d6; }
-[data-accent='ember'] { --accent: #ff7448; --accent-rgb: 255, 116, 72; --accent-deep: #4b1d11; --accent-ink: #1b0905; --accent-soft: #ffe7dd; }
-[data-accent='jade'] { --accent: #7adab6; --accent-rgb: 122, 218, 182; --accent-deep: #0e3b2c; --accent-ink: #041611; --accent-soft: #e5faf2; }
-[data-accent='rose'] { --accent: #f59aa7; --accent-rgb: 245, 154, 167; --accent-deep: #481c26; --accent-ink: #1c080d; --accent-soft: #ffe9ed; }
+/* Destination accents: small stamps and tags only. Cold/warm data use --cold/--warm. */
+[data-accent='ice'] { --accent: #a9d8d4; --accent-rgb: 169, 216, 212; --accent-deep: #0f3a3f; --accent-ink: #071a1c; --accent-soft: #e8f3f1; }
+[data-accent='cobalt'] { --accent: #8ebbd3; --accent-rgb: 142, 187, 211; --accent-deep: #173a4d; --accent-ink: #081822; --accent-soft: #e9f2f7; }
+[data-accent='gold'] { --accent: #d8b875; --accent-rgb: 216, 184, 117; --accent-deep: #4a3d21; --accent-ink: #1a1509; --accent-soft: #f5edd9; }
+[data-accent='ember'] { --accent: #d96f4e; --accent-rgb: 217, 111, 78; --accent-deep: #4d2217; --accent-ink: #1b0a05; --accent-soft: #f7ded5; }
+[data-accent='jade'] { --accent: #79b39b; --accent-rgb: 121, 179, 155; --accent-deep: #143b2d; --accent-ink: #06160f; --accent-soft: #e2f1ea; }
+[data-accent='rose'] { --accent: #c98d96; --accent-rgb: 201, 141, 150; --accent-deep: #481c26; --accent-ink: #1c080d; --accent-soft: #f7e8ea; }
 
 @media (max-width: 720px) {
   :root {

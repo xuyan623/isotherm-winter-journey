@@ -564,7 +564,7 @@ function createRenderer(
 export function AmbientCanvas({ atmosphere, accent, moment, className }: AmbientCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getReducedMotionOnServer);
-  const accentColor = ACCENTS[accent]?.color ?? '#B8F1EC';
+  const accentColor = ACCENTS[accent]?.color ?? '#A9D8D4';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -696,4 +696,3 @@ export function AmbientCanvas({ atmosphere, accent, moment, className }: Ambient
     />
   );
 }
-
