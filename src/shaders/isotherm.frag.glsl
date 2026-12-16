@@ -367,21 +367,21 @@ void main() {
   }
 
   /* ═ 8. 曝光、暗角与细颗粒 ═══════════════════════════════════════════════ */
-  col *= 1.08 + 0.06 * uEnergy;
-  vec3 mapped = vec3(1.0) - exp(-col * 1.32);
+  col *= 1.02 + 0.02 * uEnergy;
+  vec3 mapped = vec3(1.0) - exp(-col * 1.08);
   mapped = pow(max(mapped, vec3(0.0)), vec3(1.0 / 2.2));
   /* 显示空间色彩等级：轻微提高饱和度，让余烬橙保持橙红、冰青不落入灰蓝。 */
   float luma = dot(mapped, vec3(0.2126, 0.7152, 0.0722));
-  mapped = clamp(mix(vec3(luma), mapped, 1.42), 0.0, 1.0);
+  mapped = clamp(mix(vec3(luma), mapped, 1.10), 0.0, 1.0);
 
   /* 暗角：把注意力压向发光陆地与标题，同时让四周沉入极夜墨。 */
   vec2 vc = (p - 0.5) * vec2(1.08, 1.0);
-  float vig = 1.0 - 0.34 * smoothstep(0.38, 0.86, length(vc) * 1.12);
+  float vig = 1.0 - 0.24 * smoothstep(0.38, 0.86, length(vc) * 1.12);
   mapped *= vig;
 
   /* 细胶片颗粒：时间量化到 24fps，避免每帧全量白噪闪烁；静态帧也保有纸感。 */
   float grain = hash12(gl_FragCoord.xy + floor(t * 24.0) * vec2(11.3, 7.7)) - 0.5;
-  mapped += grain * 0.031;
+  mapped += grain * 0.018;
   mapped += (hash12(gl_FragCoord.yx + 3.17) - 0.5) * 0.008;
 
   fragColor = vec4(clamp(mapped, 0.0, 1.0), 1.0);

@@ -253,7 +253,7 @@ describe('compass readout and toggling', () => {
   });
 });
 
-describe('thermal mood fields (token palette)', () => {
+describe('thermal mood fields (restrained token palette)', () => {
   it('mirrors design tokens as sRGB values in range', () => {
     for (const color of Object.values(TOKEN_RGB)) {
       expect(color).toHaveLength(3);
@@ -263,11 +263,13 @@ describe('thermal mood fields (token palette)', () => {
       }
     }
     expect(TOKEN_RGB.ink).toEqual([6 / 255, 21 / 255, 29 / 255]);
-    expect(TOKEN_RGB.frost).toEqual([184 / 255, 241 / 255, 236 / 255]);
+    expect(TOKEN_RGB.frost).toEqual([169 / 255, 216 / 255, 212 / 255]);
     expect(TOKEN_RGB.paper).toEqual([244 / 255, 241 / 255, 232 / 255]);
-    expect(TOKEN_RGB.ember).toEqual([255 / 255, 107 / 255, 61 / 255]);
-    expect(TOKEN_RGB.gold).toEqual([255 / 255, 210 / 255, 122 / 255]);
-    expect(TOKEN_RGB.cinnabar).toEqual([229 / 255, 67 / 255, 44 / 255]);
+    expect(TOKEN_RGB.ember).toEqual([217 / 255, 111 / 255, 78 / 255]);
+    expect(TOKEN_RGB.gold).toEqual([216 / 255, 184 / 255, 117 / 255]);
+    expect(TOKEN_RGB.cobalt).toEqual([142 / 255, 187 / 255, 211 / 255]);
+    expect(TOKEN_RGB.jade).toEqual([121 / 255, 179 / 255, 155 / 255]);
+    expect(TOKEN_RGB.cinnabar).toEqual([185 / 255, 79 / 255, 60 / 255]);
   });
 
   it('maps null and unknown moods to neutral and has a distinct field for all five moods', () => {
@@ -282,33 +284,37 @@ describe('thermal mood fields (token palette)', () => {
     }
   });
 
-  it('encodes the requested temperature directions', () => {
-    /* 追雪：colder bias, lower tempo than neutral warm expansion. */
+  it('keeps one fixed cobalt/brass tint while encoding temperature through bias, contrast and restrained energy', () => {
+    const cold = TOKEN_RGB.cobalt;
+    const warm = TOKEN_RGB.gold;
+    expect(NEUTRAL_FIELD.coolTint).toEqual(cold);
+    expect(NEUTRAL_FIELD.warmTint).toEqual(warm);
+    /* 追雪：colder bias, lower tempo and less emission; no extra gold or jade mixing. */
     expect(resolveMoodField('snow').bias).toBeLessThan(0);
-    expect(resolveMoodField('snow').coolTint[2]).toBeGreaterThan(resolveMoodField('snow').warmTint[2]);
-    /* Snow's cyan shifts bluer/cooler than neutral frost and emits less broadly. */
-    expect(resolveMoodField('snow').coolTint[2]).toBeGreaterThan(NEUTRAL_FIELD.coolTint[2]);
-    expect(resolveMoodField('snow').coolTint[0]).toBeLessThan(NEUTRAL_FIELD.coolTint[0]);
+    expect(resolveMoodField('snow').tempo).toBeLessThan(NEUTRAL_FIELD.tempo);
     expect(resolveMoodField('snow').energy).toBeLessThan(NEUTRAL_FIELD.energy);
-    /* 避寒：strong positive bias, warmer/golden emission, zero line moves north. */
+    /* 避寒：strong positive bias moves the zero line north without recolouring the light. */
     expect(resolveMoodField('warm').bias).toBeGreaterThan(0);
     expect(resolveMoodField('warm').bias).toBeGreaterThan(resolveMoodField('food').bias);
-    expect(resolveMoodField('warm').warmTint[1]).toBeGreaterThan(NEUTRAL_FIELD.warmTint[1]);
-    /* 慢住：lowest tempo and calmest glow; cool side shifts toward jade (more green, less blue). */
+    /* 慢住：lowest tempo and calmest emission. */
     const slow = resolveMoodField('slow');
     expect(slow.tempo).toBeLessThan(1);
     for (const mood of MOOD_IDS) expect(resolveMoodField(mood).tempo).toBeGreaterThanOrEqual(slow.tempo);
-    expect(slow.coolTint[1] - slow.coolTint[2]).toBeGreaterThan(NEUTRAL_FIELD.coolTint[1] - NEUTRAL_FIELD.coolTint[2]);
-    /* 逛吃：orange-forward warm tint and slightly warm bias. */
+    expect(slow.energy).toBeLessThanOrEqual(NEUTRAL_FIELD.energy);
+    /* 逛吃：slightly quicker and warmer bias than neutral. */
     expect(resolveMoodField('food').bias).toBeGreaterThan(0);
-    expect(resolveMoodField('food').warmTint[2]).toBeLessThan(NEUTRAL_FIELD.warmTint[2]);
-    /* 出片：highest energy/contrast, gold-leaning warm side. */
+    expect(resolveMoodField('food').tempo).toBeGreaterThan(NEUTRAL_FIELD.tempo);
+    /* 出片：crispest separation and highest energy, capped below the old overdrive level. */
     const photo = resolveMoodField('photo');
-    expect(photo.energy).toBeGreaterThan(1);
     for (const mood of MOOD_IDS) expect(photo.energy).toBeGreaterThanOrEqual(resolveMoodField(mood).energy);
     expect(photo.contrast).toBeGreaterThan(NEUTRAL_FIELD.contrast);
+    expect(NEUTRAL_FIELD.energy).toBeLessThanOrEqual(0.98);
     for (const mood of MOOD_IDS) {
       const field = resolveMoodField(mood);
+      expect(field.coolTint, mood + ' cold tint').toEqual(cold);
+      expect(field.warmTint, mood + ' warm tint').toEqual(warm);
+      expect(field.energy, mood + ' energy floor').toBeGreaterThanOrEqual(0.88);
+      expect(field.energy, mood + ' energy ceiling').toBeLessThanOrEqual(0.98);
       for (const color of [field.coolTint, field.warmTint]) {
         for (const channel of color) {
           expect(channel).toBeGreaterThanOrEqual(0);

@@ -358,7 +358,8 @@ export class IsothermField {
   /** Pure state integration for one visible frame. */
   private advance(dt: number): void {
     const ease = (rate: number) => 1 - Math.exp(-rate * dt);
-    this.moodField = blendMoodFields(this.moodField, this.targetMood, ease(3.0));
+    /* Tint and bias settle in roughly 320ms: a short ease-out, never a pulse. */
+    this.moodField = blendMoodFields(this.moodField, this.targetMood, ease(10));
     this.time += dt * this.moodField.tempo;
 
     const pointerEase = ease(11);

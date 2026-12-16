@@ -23,11 +23,11 @@ export const TOKEN_RGB = {
   inkRaised: fromHex('#0A1F29'),
   inkSoft: fromHex('#11303D'),
   inkDeep: fromHex('#030C11'),
-  frost: fromHex('#B8F1EC'),
+  frost: fromHex('#A9D8D4'),
   paper: fromHex('#F4F1E8'),
-  ember: fromHex('#FF6B3D'),
-  gold: fromHex('#FFD27A'),
-  cinnabar: fromHex('#E5432C'),
+  ember: fromHex('#D96F4E'),
+  gold: fromHex('#D8B875'),
+  cinnabar: fromHex('#B94F3C'),
   jade: fromHex(ACCENTS.jade.color),
   cobalt: fromHex(ACCENTS.cobalt.color),
 } as const satisfies Record<string, Rgb>;
@@ -52,63 +52,63 @@ export interface MoodField {
   warmTint: Rgb;
 }
 
-const { frost, ember, gold, cinnabar, jade, cobalt } = TOKEN_RGB;
+const { cobalt, gold } = TOKEN_RGB;
 
-/** Neutral polar-night plate: icy cyan against ember turning to gold. */
+/** One restrained polar palette: cold cobalt and warm brass carry every mood. */
 export const NEUTRAL_FIELD: MoodField = {
   bias: 0,
   contrast: 1,
-  energy: 1,
+  energy: 0.94,
   tempo: 1,
-  coolTint: frost,
-  warmTint: mixRgb(ember, gold, 0.36),
+  coolTint: cobalt,
+  warmTint: gold,
 };
 
 const MOOD_FIELDS: Record<MoodId, MoodField> = {
-  /* 追雪 — colder, clearer ice-cyan frost; embers recede toward cinnabar. */
+  /* 追雪 — colder bias and calmer emission; the palette stays fixed. */
   snow: {
     bias: -0.235,
     contrast: 1.08,
-    energy: 0.9,
+    energy: 0.88,
     tempo: 0.92,
-    coolTint: mixRgb(frost, cobalt, 0.30),
-    warmTint: mixRgb(ember, cinnabar, 0.46),
+    coolTint: cobalt,
+    warmTint: gold,
   },
-  /* 避寒 — the zero line climbs north, gold floods the warm hemisphere. */
+  /* 避寒 — the zero line climbs north; warmth spreads through bias, not new tints. */
   warm: {
     bias: 0.225,
     contrast: 0.98,
-    energy: 1.09,
+    energy: 0.96,
     tempo: 1.04,
-    coolTint: mixRgb(frost, gold, 0.1),
-    warmTint: mixRgb(gold, ember, 0.22),
+    coolTint: cobalt,
+    warmTint: gold,
   },
-  /* 慢住 — jade / turquoise replaces ice cyan, honey replaces hot orange, slower pulse. */
+  /* 慢住 — softer presence and slower thermal breath, without swapping hues. */
   slow: {
     bias: 0.05,
     contrast: 0.95,
-    energy: 0.9,
+    energy: 0.88,
     tempo: 0.7,
-    coolTint: mixRgb(frost, jade, 0.68),
-    warmTint: mixRgb(ember, gold, 0.62),
+    coolTint: cobalt,
+    warmTint: gold,
   },
-  /* 逛吃 — a busier ember-orange glow, richer gold highlights, slightly warmer bias. */
+  /* 逛吃 — slightly quicker tempo and warmer bias on the shared palette. */
   food: {
     bias: 0.14,
     contrast: 1.04,
-    energy: 1.09,
+    energy: 0.96,
     tempo: 1.08,
-    coolTint: mixRgb(frost, gold, 0.06),
-    warmTint: mixRgb(ember, gold, 0.3),
+    coolTint: cobalt,
+    warmTint: gold,
   },
-  /* 出片 — high-contrast cyan and gold, the most luminous grade. */
+  /* 出片 — crispest separation and highest (still restrained) energy. */
   photo: {
     bias: -0.015,
     contrast: 1.13,
-    energy: 1.15,
+    energy: 0.98,
     tempo: 1.03,
-    coolTint: mixRgb(frost, jade, 0.12),
-    warmTint: mixRgb(gold, ember, 0.1),
+    coolTint: cobalt,
+    warmTint: gold,
   },
 };
 

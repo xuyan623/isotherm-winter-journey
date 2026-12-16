@@ -22,17 +22,15 @@
   font-family: var(--font-sans);
 }
 
-/* Same-family polar-night gradient under the canvas: no white first frame. */
+/* One quiet ink pool under the shader; temperature colour belongs to the map. */
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 66% 72% at 68% 40%, color-mix(in srgb, var(--ink-soft) 74%, transparent) 0%, transparent 68%),
-    radial-gradient(ellipse 38% 46% at 82% 69%, color-mix(in srgb, var(--ember) 13%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 44% 48% at 58% 19%, color-mix(in srgb, var(--frost) 8%, transparent) 0%, transparent 72%),
-    linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 46%, var(--ink) 100%);
+    radial-gradient(ellipse 64% 70% at 68% 42%, rgba(22, 51, 61, 0.52), transparent 70%),
+    linear-gradient(180deg, #030c11 0%, #06151d 55%, #06151d 100%);
 }
 
 .canvas,
@@ -87,7 +85,7 @@
   display: block;
   width: 2.75rem;
   height: 1px;
-  background: linear-gradient(90deg, var(--ember), var(--gold));
+  background: var(--ember);
 }
 
 .kickerIssue {
@@ -119,8 +117,8 @@
    the negative display tracking lets their right edges overhang the advance
    box. Extend the paint box 0.14em downwards and 0.06em to the right; equal
    negative margins keep the logotype's original flex footprint and baseline.
-   Gradient stops below are rescaled by 0.88 / 1.02 to preserve their colours
-   at the original vertical positions. */
+   The gradients below are authored for that extended box: paper stays the
+   dominant ink, with temperature colour only staining the lowermost strokes. */
 .titleWarm,
 .titleLine {
   padding-right: 0.06em;
@@ -129,18 +127,18 @@
   margin-bottom: -0.14em;
 }
 
-/* “温”字下缘自纸白沉入日光金、再暖成余烬橙。 */
+/* “温”字下缘自纸白沉入氧化黄铜、再微染余烬陶红。 */
 .titleWarm {
-  background: linear-gradient(176deg, var(--paper) 18.98%, var(--paper) 31.06%, var(--gold) 62.12%, var(--ember) 91.45%);
+  background: linear-gradient(180deg, #f4f1e8 0 62%, #d8b875 82%, #d96f4e 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
-/* “线”字下缘凝成冰芯青，像一条冷锋穿过字形。 */
+/* “线”字下缘凝成克制的霜青。 */
 .titleLine {
-  background: linear-gradient(177deg, var(--paper) 22.43%, var(--paper) 36.24%, var(--frost) 86.27%);
+  background: linear-gradient(180deg, #f4f1e8 0 68%, #a9d8d4 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -158,7 +156,7 @@
   flex: none;
   width: clamp(2.5rem, 4.6vw, 4.75rem);
   height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--frost) 24%, transparent), var(--frost));
+  background: rgba(169, 216, 212, 0.45);
 }
 
 .tagline {
@@ -202,23 +200,23 @@
 }
 
 .leaderLine {
-  stroke: color-mix(in srgb, var(--accent) 58%, var(--paper));
-  stroke-opacity: 0.62;
+  stroke: var(--paper);
+  stroke-opacity: 0.42;
   stroke-width: 0.85;
   vector-effect: non-scaling-stroke;
   transition: stroke var(--dur-fast) var(--ease-out), stroke-opacity var(--dur-fast) var(--ease-out);
 }
 
 .leaderHalo {
-  fill: var(--accent);
-  opacity: 0.1;
+  fill: var(--paper);
+  opacity: 0.08;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .leaderAnchor {
   fill: var(--ink-deep);
-  stroke: var(--accent);
+  stroke: var(--paper);
   stroke-width: 1.25;
   transition: stroke var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
 }
@@ -235,7 +233,7 @@
 }
 
 .leaderLit .leaderHalo {
-  opacity: 0.3;
+  opacity: 0.18;
   animation: atlas-pulse 1.35s var(--ease-out) infinite;
 }
 
@@ -249,7 +247,7 @@
 }
 
 .leaderDim {
-  opacity: 0.26;
+  opacity: 0.46;
 }
 
 .leaderDim .leaderHalo {
@@ -327,18 +325,15 @@
   .beacon:not(:disabled):hover,
   .beacon:not(:disabled):focus-visible {
     z-index: 6;
-    border-color: color-mix(in srgb, var(--accent) 68%, var(--paper));
+    border-color: color-mix(in srgb, var(--paper) 68%, transparent);
     background: var(--ink);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
-      0 0 1.35rem color-mix(in srgb, var(--accent) 25%, transparent),
-      0 0.35rem 0.9rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
+    box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
   }
 }
 
 .beacon:focus-visible {
   z-index: 7;
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-color: var(--paper);
   background: var(--ink);
@@ -346,22 +341,25 @@
 
 .beaconLit {
   z-index: 6;
-  border-color: color-mix(in srgb, var(--accent) 68%, var(--paper));
+  border-color: color-mix(in srgb, var(--paper) 68%, transparent);
   background: var(--ink);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
-    0 0 1.35rem color-mix(in srgb, var(--accent) 25%, transparent),
-    0 0.35rem 0.9rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink-deep) 64%, transparent);
 }
 
 .beacon:disabled,
 .beacon[aria-disabled='true']:disabled {
-  opacity: 0.3;
-  filter: saturate(0.32);
-  border-color: color-mix(in srgb, var(--paper) 12%, transparent);
-  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  /* Filtered-out places stay fully readable; native disabled carries the state. */
+  opacity: 1;
+  filter: none;
+  border-color: color-mix(in srgb, var(--paper) 18%, transparent);
+  background: color-mix(in srgb, var(--ink) 86%, transparent);
   box-shadow: none;
   cursor: not-allowed;
+}
+
+.beacon:disabled .beaconSeal {
+  opacity: 0.55;
+  filter: saturate(0.45);
 }
 
 /* ── South China Sea inset: tiny observatory corner plate ─────────────────── */
@@ -451,14 +449,7 @@
   left: var(--atlas-pad);
   right: var(--atlas-pad);
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--frost) 68%, transparent) 0%,
-    var(--line) 24%,
-    var(--line-strong) 50%,
-    color-mix(in srgb, var(--gold) 52%, transparent) 80%,
-    color-mix(in srgb, var(--ember) 76%, transparent) 100%
-  );
+  background: rgba(244, 241, 232, 0.18);
 }
 
 .compassPanel {
@@ -514,14 +505,14 @@
   display: block;
   width: 2.1rem;
   height: 2px;
-  background: linear-gradient(90deg, var(--frost), var(--paper));
+  background: var(--cold);
 }
 
 .legendWarm {
   display: block;
   width: 2.1rem;
   height: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--ember));
+  background: var(--warm);
 }
 
 .legendZero {
@@ -661,18 +652,9 @@
   inset: 11px;
   z-index: 1;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 34% 27%,
-    color-mix(in srgb, var(--gold) 46%, var(--ember)) 0%,
-    var(--ember) 54%,
-    color-mix(in srgb, var(--ember) 78%, var(--ink)) 100%
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--paper) 40%, transparent),
-    inset 0 0 0 0.3rem color-mix(in srgb, var(--cinnabar) 24%, transparent),
-    0 0.45rem 1.5rem color-mix(in srgb, var(--ink-deep) 74%, transparent),
-    0 0 1.8rem color-mix(in srgb, var(--ember) 28%, transparent);
-  transition: box-shadow var(--dur-base) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+  background: #d96f4e;
+  box-shadow: inset 0 0 0 1px rgba(244, 241, 232, 0.24);
+  transition: background-color 160ms var(--ease-out);
 }
 
 .dialRing {
@@ -694,7 +676,7 @@
 .dialTicks {
   transform-box: view-box;
   transform-origin: 66px 66px;
-  transition: transform 700ms var(--ease-out);
+  transition: transform 280ms var(--ease-out);
 }
 
 .dial:hover:not(:disabled) .dialTicks {
@@ -716,7 +698,7 @@
 .dialPointer {
   transform-box: view-box;
   transform-origin: 66px 66px;
-  transition: transform 520ms var(--ease-out);
+  transition: transform 280ms var(--ease-out);
 }
 
 .dialPointer path {
@@ -729,12 +711,7 @@
 }
 
 .dial:hover:not(:disabled) .dialFace {
-  filter: brightness(1.055);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--paper) 52%, transparent),
-    inset 0 0 0 0.3rem color-mix(in srgb, var(--cinnabar) 22%, transparent),
-    0 0.5rem 1.7rem color-mix(in srgb, var(--ink-deep) 76%, transparent),
-    0 0 2.4rem color-mix(in srgb, var(--ember) 46%, transparent);
+  background-color: #e18462;
 }
 
 .dial:active:not(:disabled) {
@@ -830,10 +807,6 @@
   animation: atlas-dial-sweep var(--spin-duration) linear both;
 }
 
-.dialSeeking .dialFace {
-  animation: atlas-dial-heat 520ms ease-in-out infinite alternate;
-}
-
 .dialSeeking:disabled {
   cursor: progress;
 }
@@ -870,15 +843,6 @@
   100% {
     opacity: 0.2;
     transform: rotate(1080deg);
-  }
-}
-
-@keyframes atlas-dial-heat {
-  from {
-    filter: brightness(1);
-  }
-  to {
-    filter: brightness(1.09);
   }
 }
 
@@ -1191,8 +1155,7 @@
   .leaderLit .leaderHalo,
   .dialSeeking .dialPointer,
   .dialSeeking .dialTicks,
-  .dialSeeking .dialSweep,
-  .dialSeeking .dialFace {
+  .dialSeeking .dialSweep {
     animation: none !important;
   }
 }
