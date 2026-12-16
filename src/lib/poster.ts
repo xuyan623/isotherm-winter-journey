@@ -34,11 +34,11 @@ const PALETTE = {
   inkSoft: '#3F555C',
   paper: '#F4F1E8',
   paperLight: '#F8F4EA',
-  paperShade: '#EAE2D0',
-  frost: '#B8F1EC',
-  gold: '#FFD27A',
-  ember: '#FF6B3D',
-  cinnabar: '#E5432C',
+  paperShade: '#EFE9DC',
+  frost: '#A9D8D4',
+  gold: '#D8B875',
+  ember: '#D96F4E',
+  cinnabar: '#B94F3C',
 } as const;
 
 /** One-line stop view model consumed by layout and drawing. */
@@ -423,25 +423,14 @@ function paintRadialGlow(
 function drawBackdrop(ctx: CanvasRenderingContext2D, rng: () => number): void {
   const { width: w, height: h } = { width: POSTER_WIDTH, height: POSTER_HEIGHT };
   const base = ctx.createLinearGradient(0, 0, 0, h);
-  base.addColorStop(0, '#081B26');
-  base.addColorStop(0.44, PALETTE.ink);
-  base.addColorStop(1, '#030D13');
+  base.addColorStop(0, '#071820');
+  base.addColorStop(0.52, PALETTE.ink);
+  base.addColorStop(1, '#040F16');
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
   paintRadialGlow(ctx, 902, 96, 660, [
-    [0, 'rgba(255,210,122,0.22)'],
-    [0.42, 'rgba(255,139,76,0.10)'],
-    [1, 'rgba(6,21,29,0)'],
-  ]);
-  paintRadialGlow(ctx, 74, 1246, 610, [
-    [0, 'rgba(255,107,61,0.22)'],
-    [0.5, 'rgba(229,67,44,0.08)'],
-    [1, 'rgba(6,21,29,0)'],
-  ]);
-  paintRadialGlow(ctx, 80, 140, 520, [
-    [0, 'rgba(184,241,236,0.12)'],
-    [0.55, 'rgba(184,241,236,0.035)'],
+    [0, 'rgba(216,184,117,0.055)'],
     [1, 'rgba(6,21,29,0)'],
   ]);
 
@@ -459,13 +448,13 @@ function drawBackdrop(ctx: CanvasRenderingContext2D, rng: () => number): void {
       if (x === -24) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = line % 3 === 0 ? 'rgba(255,210,122,0.105)' : 'rgba(184,241,236,0.07)';
+    ctx.strokeStyle = line % 3 === 0 ? 'rgba(216,184,117,0.06)' : 'rgba(169,216,212,0.045)';
     ctx.stroke();
   }
   ctx.restore();
 
   /* Stars: mostly small dust, with a few four-ray glints and cross sparkles. */
-  const starColors = ['#F4F1E8', '#B8F1EC', '#FFD27A'];
+  const starColors = ['#F4F1E8', '#A9D8D4', '#D8B875'];
   for (let index = 0; index < 170; index += 1) {
     const x = rng() * w;
     const y = rng() * h;
@@ -494,26 +483,23 @@ function drawBackdrop(ctx: CanvasRenderingContext2D, rng: () => number): void {
     ctx.restore();
   }
 
-  /* Luminous ribbons: gold to ember sweeping under the lower edge, frost to gold above. */
+  /* Quiet printed-light ghosts: brass to terracotta below, frost to brass above. */
   const warmRibbon = ctx.createLinearGradient(-40, 1240, 1120, 1100);
-  warmRibbon.addColorStop(0, '#FFD27A');
-  warmRibbon.addColorStop(0.34, '#FFB45C');
-  warmRibbon.addColorStop(0.68, '#FF7A47');
-  warmRibbon.addColorStop(0.9, '#E5432C');
-  warmRibbon.addColorStop(1, '#FF6B3D');
+  warmRibbon.addColorStop(0, '#D8B875');
+  warmRibbon.addColorStop(0.55, '#D96F4E');
+  warmRibbon.addColorStop(1, '#D96F4E');
   const coolRibbon = ctx.createLinearGradient(0, 40, 1120, 220);
-  coolRibbon.addColorStop(0, '#B8F1EC');
-  coolRibbon.addColorStop(0.55, '#FFD27A');
-  coolRibbon.addColorStop(1, '#FF6B3D');
+  coolRibbon.addColorStop(0, '#A9D8D4');
+  coolRibbon.addColorStop(1, '#D8B875');
 
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   for (const pass of [
-    { width: 66 * 3.4, alpha: 0.09 },
-    { width: 66 * 1.8, alpha: 0.2 },
-    { width: 66 * 0.62, alpha: 0.78 },
+    { width: 66 * 3.4, alpha: 0.05 },
+    { width: 66 * 1.8, alpha: 0.12 },
+    { width: 66 * 0.62, alpha: 0.42 },
   ]) {
     ctx.globalAlpha = pass.alpha;
     ctx.strokeStyle = warmRibbon;
@@ -525,9 +511,9 @@ function drawBackdrop(ctx: CanvasRenderingContext2D, rng: () => number): void {
     ctx.stroke();
   }
   for (const pass of [
-    { width: 26 * 3.2, alpha: 0.07 },
-    { width: 26 * 1.7, alpha: 0.17 },
-    { width: 26 * 0.6, alpha: 0.55 },
+    { width: 26 * 3.2, alpha: 0.035 },
+    { width: 26 * 1.7, alpha: 0.08 },
+    { width: 26 * 0.6, alpha: 0.28 },
   ]) {
     ctx.globalAlpha = pass.alpha;
     ctx.strokeStyle = coolRibbon;
@@ -672,8 +658,13 @@ function drawStopRows(
     ctx.save();
     ctx.translate(sealCenterX, sealCenterY);
     ctx.rotate(row.index % 2 === 0 ? -0.055 : 0.04);
+    /* Tinted paper stock: 32% destination accent mixed into the warm sheet. */
+    ctx.fillStyle = PALETTE.paper;
+    ctx.fillRect(-half, -half, half * 2, half * 2);
+    ctx.globalAlpha = 0.32;
     ctx.fillStyle = theme.color;
     ctx.fillRect(-half, -half, half * 2, half * 2);
+    ctx.globalAlpha = 1;
     ctx.strokeStyle = 'rgba(6,21,29,0.38)';
     ctx.lineWidth = 1;
     ctx.strokeRect(-half + 0.5, -half + 0.5, half * 2 - 1, half * 2 - 1);
@@ -843,11 +834,9 @@ function drawStub(ctx: CanvasRenderingContext2D, model: PosterModel, layout: Pos
   const track = layout.temperatureTrack;
   fillRoundedRect(ctx, track.x - 4, track.y - 5, track.width + 8, track.height + 10, 12, '#071820');
   const band = ctx.createLinearGradient(track.x, 0, track.x + track.width, 0);
-  band.addColorStop(0, '#B8F1EC');
-  band.addColorStop(0.3, '#D8EDD5');
-  band.addColorStop(0.56, '#FFD27A');
-  band.addColorStop(0.8, '#FF9B5C');
-  band.addColorStop(1, '#FF6B3D');
+  band.addColorStop(0, '#8EBBD3');
+  band.addColorStop(0.5, '#D8D5C7');
+  band.addColorStop(1, '#D96F4E');
   fillRoundedRect(ctx, track.x, track.y, track.width, track.height, 7, band);
 
   const centerTrackY = track.y + track.height / 2;
@@ -914,7 +903,7 @@ function drawTicket(ctx: CanvasRenderingContext2D, model: PosterModel, layout: P
 
   /* Soft cast shadow under the paper silhouette. */
   ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.62)';
+  ctx.shadowColor = 'rgba(0,0,0,0.42)';
   ctx.shadowBlur = 64;
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 30;
@@ -927,23 +916,13 @@ function drawTicket(ctx: CanvasRenderingContext2D, model: PosterModel, layout: P
   traceTicketPath(ctx, ticket);
   ctx.clip();
 
-  /* Warm paper base with a sunlit upper-right wash and a cool lower-left mist. */
+  /* Warm uncoated paper: one quiet ivory gradient, no coloured light pools. */
   const paper = ctx.createLinearGradient(0, 0, w * 0.35, h);
   paper.addColorStop(0, PALETTE.paperLight);
   paper.addColorStop(0.52, PALETTE.paper);
   paper.addColorStop(1, PALETTE.paperShade);
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, w, h);
-  paintRadialGlow(ctx, w * 0.9, 0, w * 0.82, [
-    [0, 'rgba(255,210,122,0.34)'],
-    [0.46, 'rgba(255,210,122,0.10)'],
-    [1, 'rgba(255,210,122,0)'],
-  ]);
-  paintRadialGlow(ctx, w * 0.06, h * 0.64, 400, [
-    [0, 'rgba(150,220,222,0.12)'],
-    [0.6, 'rgba(150,220,222,0.035)'],
-    [1, 'rgba(150,220,222,0)'],
-  ]);
 
   /* Hairline security pattern across the detachable stub. */
   ctx.save();
